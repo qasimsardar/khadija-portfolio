@@ -110,7 +110,7 @@ export const projects: Project[] = [
     accent: '#3ba776',
     glow: '#3ba776, #3b82f6, #60a5fa, #f59e0b, #ef4444, #3ba776',
     tone: { bg: '#0b1220', ink: '#f8fafc', muted: '#cbd5e1' },
-    cover: { src: 'home/gosafe.png', alt: 'GoSafe phone mockups showing trip planning, a route map, emergency contact setup and a safety check-in' },
+    cover: { src: 'home/gosafe-render.jpg', alt: 'GoSafe home screen on a phone, surrounded by floating screens for choosing a route, emergency contacts, safety setup, live journey, safety check-in and trip review' },
     hero: { src: 'gosafe/mockup-hero.jpg', alt: 'GoSafe phone mockups for planning a route and checking in safely at night' },
     band: { src: 'gosafe/mockup-showcase.jpg', alt: 'GoSafe phone mockups across trip planning, emergency contacts and safety check-in', bg: '#0b1220', marker: '#3ba776', dark: true },
     meta: {

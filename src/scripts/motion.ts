@@ -54,7 +54,6 @@ function startLenis() {
     duration: 1.15,
     easing: (t) => 1 - Math.pow(1 - t, 4),
     smoothWheel: true,
-    anchors: { offset: -72, duration: 1.4 },
     stopInertiaOnNavigate: true,
   });
   lenis.on('scroll', ScrollTrigger.update);
@@ -62,6 +61,25 @@ function startLenis() {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 }
+
+// Same-page hash links (e.g. the nav's /#about while on the home page). Handled here, in the capture phase,
+// so neither Astro's router nor the browser jumps first: a jump would leave Lenis measuring the target
+// from a stale scroll position and gliding back to roughly where the click started.
+function onHashLinkClick(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+  if (!link || link.target === '_blank') return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash.length < 2) return;
+  const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  if (!target) return;
+  e.preventDefault();
+  history.replaceState(history.state, '', url.hash);
+  const top = target.getBoundingClientRect().top + window.scrollY - 72;
+  if (lenis) lenis.scrollTo(top, { duration: 1.4, force: true });
+  else window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+window.addEventListener('click', onHashLinkClick, true);
 
 function stopLenis() {
   if (tick) gsap.ticker.remove(tick);
