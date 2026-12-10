@@ -60,6 +60,52 @@ const bars = [
 ] as const;
 const base = 675;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+
+// User flow, redrawn as SVG from her Figma flow so every label fits its shape and every step has an arrow.
+// Shapes: screen = rounded pill, diamond = decision, circle = start or task. x/y are centres in a 1200-wide canvas.
+type FlowNode = { shape: 'screen' | 'diamond' | 'circle'; x: number; y: number; lines: string[]; w?: number; h?: number; r?: number; fs?: number };
+const flowNodes: FlowNode[] = [
+  { shape: 'circle', x: 600, y: 100, r: 84, lines: ['Opens', 'Mobile', 'App'], fs: 26 },
+  { shape: 'screen', x: 290, y: 350, w: 230, h: 76, lines: ['Sign in', 'Screen'] },
+  { shape: 'diamond', x: 910, y: 370, r: 112, lines: ['Don’t', 'have an', 'Account?'], fs: 22 },
+  { shape: 'screen', x: 290, y: 540, w: 230, h: 96, lines: ['Enter', 'Email and', 'Password'] },
+  { shape: 'screen', x: 910, y: 560, w: 230, h: 76, lines: ['Sign up', 'Screen'] },
+  { shape: 'screen', x: 910, y: 700, w: 290, h: 96, lines: ['Enter Email,', 'Password and', 'confirm Password'] },
+  { shape: 'screen', x: 600, y: 930, w: 230, h: 76, lines: ['Home', 'Screen'] },
+  { shape: 'screen', x: 140, y: 1140, w: 200, h: 64, lines: ['Income'] },
+  { shape: 'screen', x: 370, y: 1140, w: 200, h: 64, lines: ['Expenses'] },
+  { shape: 'screen', x: 600, y: 1140, w: 200, h: 64, lines: ['Goals'] },
+  { shape: 'screen', x: 830, y: 1140, w: 200, h: 76, lines: ['Budget', 'Set-up'] },
+  { shape: 'screen', x: 1060, y: 1140, w: 200, h: 64, lines: ['Blogs'] },
+  { shape: 'circle', x: 140, y: 1370, r: 102, lines: ['Add income', 'Source, Amount,', 'Date and', 'Frequency of', 'Income'], fs: 18 },
+  { shape: 'circle', x: 370, y: 1370, r: 102, lines: ['Add Expense', 'Name, Amount,', 'Category', 'and Date'], fs: 19 },
+  { shape: 'diamond', x: 600, y: 1370, r: 110, lines: ['Want to', 'add a new', 'Goal?'], fs: 21 },
+  { shape: 'circle', x: 830, y: 1370, r: 102, lines: ['Select Budget', 'Period, its', 'Category and', 'Amount'], fs: 19 },
+  { shape: 'circle', x: 1060, y: 1370, r: 102, lines: ['Read a', 'Blog'], fs: 22 },
+  { shape: 'circle', x: 600, y: 1640, r: 102, lines: ['Add Goal', 'Title, its Type,', 'Amount', 'and Date'], fs: 19 },
+];
+// Connectors as polylines; every one ends in an arrowhead.
+const flowEdges: number[][][] = [
+  [[600, 184], [600, 215], [290, 215], [290, 306]],
+  [[600, 215], [910, 215], [910, 252]],
+  [[290, 388], [290, 486]],
+  [[910, 482], [910, 516]],
+  [[910, 598], [910, 646]],
+  [[290, 588], [290, 640], [560, 640], [560, 886]],
+  [[910, 748], [910, 800], [640, 800], [640, 886]],
+  [[600, 968], [600, 1050], [140, 1050], [140, 1102]],
+  [[370, 1050], [370, 1102]],
+  [[600, 1050], [600, 1102]],
+  [[830, 1050], [830, 1096]],
+  [[600, 1050], [1060, 1050], [1060, 1102]],
+  [[140, 1172], [140, 1262]],
+  [[370, 1172], [370, 1262]],
+  [[600, 1172], [600, 1254]],
+  [[830, 1178], [830, 1262]],
+  [[1060, 1172], [1060, 1262]],
+  [[600, 1480], [600, 1532]],
+];
+const flowPath = (pts: number[][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
 ---
 
 <Base
@@ -130,11 +176,41 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
     <section class="container" aria-labelledby="flow">
       <SectionTitle marker={marker} id="flow">User Flow</SectionTitle>
       <div class="user-flow" data-reveal>
-        <Img
-          src="pennie/user-flow.jpg"
-          alt="User flow: open the app, sign in or sign up, reach the home screen, then branch to income, expenses, goals, budget set-up and blogs"
-          sizes="(min-width: 800px) 590px, 100vw"
-        />
+        <svg
+          class="flow-svg"
+          viewBox="0 0 1200 1762"
+          role="img"
+          aria-label="User flow: open the app, then sign in, or sign up if you don’t have an account, by entering email and password. Both lead to the home screen, which branches to income, expenses, goals, budget set-up and blogs. Each branch leads to its task: add income, add an expense, decide to add a new goal and enter its details, set a budget, or read a blog."
+          data-flow
+        >
+          <defs>
+            <marker id="flow-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+              <path d="M1 1 L10 6 L1 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </marker>
+          </defs>
+          <g class="flow-edges">
+            {flowEdges.map((e) => <path d={flowPath(e)} marker-end="url(#flow-arrow)" data-flow-edge />)}
+          </g>
+          <g class="flow-nodes">
+            {
+              flowNodes.map((n) => {
+                const fs = n.fs ?? 22;
+                const lh = fs * 1.18;
+                const top = n.y - ((n.lines.length - 1) * lh) / 2;
+                return (
+                  <g class:list={['flow-node', n.shape]} data-flow-node>
+                    {n.shape === 'screen' && <rect x={n.x - n.w! / 2} y={n.y - n.h! / 2} width={n.w} height={n.h} rx={n.h! / 2} />}
+                    {n.shape === 'circle' && <circle cx={n.x} cy={n.y} r={n.r} />}
+                    {n.shape === 'diamond' && <path d={`M${n.x} ${n.y - n.r!} L${n.x + n.r!} ${n.y} L${n.x} ${n.y + n.r!} L${n.x - n.r!} ${n.y} Z`} />}
+                    <text x={n.x} font-size={fs} text-anchor="middle" dominant-baseline="central">
+                      {n.lines.map((l, i) => <tspan x={n.x} y={top + i * lh}>{l}</tspan>)}
+                    </text>
+                  </g>
+                );
+              })
+            }
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -187,11 +263,12 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
     <section class="container" aria-labelledby="ui-kit">
       <SectionTitle marker={marker} id="ui-kit">UI Kit</SectionTitle>
-      <div class="scroll-x" tabindex="0" role="region" aria-label="UI kit (scrolls sideways on small screens)" data-reveal>
+      <div class="scroll-x ui-kit" tabindex="0" role="region" aria-label="UI kit (scrolls sideways on small screens)" data-reveal>
         <Img
-          src="pennie/ui-kit.jpg"
+          src="pennie/ui-kit-tight.jpg"
           alt="UI kit: add button, dropdowns, password fields, calendar buttons, percentage bar, icons, arrows, selection buttons and navigation stepper states"
-          sizes="(min-width: 800px) 1200px, 800px"
+          sizes="(min-width: 1240px) 1180px, 100vw"
+          quality={90}
         />
       </div>
     </section>
@@ -410,8 +487,53 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
   }
 
   .user-flow {
-    max-width: 590px;
+    max-width: 720px;
     margin-inline: auto;
+  }
+
+  .flow-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .flow-edges path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .flow-node text {
+    fill: #1f1f1f;
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  /* Screens are lilac pills, decisions lime diamonds, tasks light circles (as in the Figma flow). */
+  .flow-node.screen rect {
+    fill: #c0a1cf;
+  }
+
+  .flow-node.diamond path {
+    fill: var(--lime);
+  }
+
+  .flow-node.circle circle {
+    fill: #efefef;
+  }
+
+  .flow-node {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* The kit is cropped to its content and stretched to the full column so it reads at screen size. */
+  .ui-kit :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .logos {

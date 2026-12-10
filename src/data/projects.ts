@@ -17,6 +17,8 @@ export interface Project {
   cover: { src: string; alt: string };
   hero?: { src: string; alt: string };
   band: { src: string; alt: string; bg: string; marker: string; dark: boolean };
+  /** Full process book, linked at the end of the case study. */
+  processBook?: { href: string; host: string };
   /** Case study meta strip. Empty fields are hidden. */
   meta: { role?: string; year?: string; type: string; tools?: string[]; scope: string[] };
 }
@@ -36,6 +38,7 @@ export const projects: Project[] = [
     cover: { src: 'home/prisma.jpg', alt: 'Two Prisma speakers with glowing RGB light edges on a black background' },
     hero: { src: 'prisma/hero.jpg', alt: 'Two Prisma speakers with RGB-lit edges in front of large glowing PRISMA lettering' },
     band: { src: 'work/prisma.jpg', alt: 'Two Prisma speakers with glowing RGB light edges', bg: '#000', marker: '#fce5d6', dark: true },
+    processBook: { href: 'https://new.express.adobe.com/publishedV2/urn:aaid:sc:VA6C2:b850d712-36a8-5a57-8f26-26bfe6549c2d?promoid=Y69SGM5H&sdid=C4SZ2FYJ&mv=other', host: 'Adobe Express' },
     meta: {
       type: 'Industrial Design + UI/UX',
       scope: ['User Research', 'Ideation', 'Branding', 'CAD', 'Prototyping', 'Packaging', 'UX Flows', 'App UI Design'],
@@ -56,6 +59,7 @@ export const projects: Project[] = [
     cover: { src: 'home/tiffin.jpg', alt: 'Coral Tiffin lunchbox open to show rice and four steel containers' },
     hero: { src: 'tiffin/hero.jpg', alt: 'Coral SAATH tiffin lunchbox open with rice and four containers, beside the SAATH and tiffin logos' },
     band: { src: 'work/tiffin.jpg', alt: 'Coral Tiffin lunchbox with its lid lifted', bg: '#fafbfd', marker: '#9c4747', dark: false },
+    processBook: { href: 'https://canva.link/5x4070ssz49ffae', host: 'Canva' },
     meta: {
       type: 'Industrial Design',
       scope: ['Regional Research', 'Moodboard', 'Ideation', 'Branding', 'CAD', 'Manufacturing', 'Packaging', 'Merchandising'],
@@ -94,6 +98,7 @@ export const projects: Project[] = [
     cover: { src: 'home/skillender-website-mockup.png', alt: 'SkilLender website displayed on a desktop monitor beside product, workshop and community pages' },
     hero: { src: 'home/skillender-website-mockup.png', alt: 'SkilLender website mockup showing its homepage, workshops, products and community' },
     band: { src: 'work/skillender.jpg', alt: 'SkilLender website pages', bg: '#cbf3ed', marker: '#14ad7d', dark: false },
+    processBook: { href: 'https://canva.link/it71ffa9mhv5oy6', host: 'Canva' },
     meta: {
       type: 'UX Design & Branding',
       scope: ['Context Research', 'Benchmarking', 'Stakeholder Map', 'System Design', 'Branding', 'UI Kit', 'Low & High Fidelity Prototypes', 'Website', 'Brochure', 'Promotional Video'],
@@ -113,6 +118,7 @@ export const projects: Project[] = [
     cover: { src: 'home/gosafe-render.jpg', alt: 'GoSafe home screen on a phone, surrounded by floating screens for choosing a route, emergency contacts, safety setup, live journey, safety check-in and trip review' },
     hero: { src: 'gosafe/mockup-hero.jpg', alt: 'GoSafe phone mockups for planning a route and checking in safely at night' },
     band: { src: 'gosafe/mockup-showcase.jpg', alt: 'GoSafe phone mockups across trip planning, emergency contacts and safety check-in', bg: '#0b1220', marker: '#3ba776', dark: true },
+    processBook: { href: 'https://www.figma.com/deck/yWrZQQFE06HHsScaIEXwBf', host: 'Figma' },
     meta: {
       type: 'UX Design',
       scope: ['User Interviews', 'Persona', 'Empathy Map', 'Journey Map', 'Behavior Design', 'User Flow', 'Branding', 'Low & High Fidelity Prototypes', 'Usability Studies'],

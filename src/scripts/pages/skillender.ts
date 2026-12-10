@@ -22,6 +22,39 @@ export default function skillender(ctx: MotionCtx) {
   window.addEventListener('resize', measure);
   ctx.onCleanup(() => window.removeEventListener('resize', measure));
 
+  // Live UI kit: tabs switch, Follow toggles, the progress bar fills as it is dragged.
+  const kit = document.querySelector<HTMLElement>('[data-sk-kit]');
+  if (kit) {
+    const tabs = Array.from(kit.querySelectorAll<HTMLButtonElement>('[data-sk-tab]'));
+    tabs.forEach((tab) => tab.addEventListener('click', () => tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))));
+    const follow = kit.querySelector<HTMLButtonElement>('[data-sk-follow]');
+    follow?.addEventListener('click', () => {
+      const on = follow.getAttribute('aria-pressed') !== 'true';
+      follow.setAttribute('aria-pressed', String(on));
+      follow.textContent = on ? 'Following ✓' : 'Follow';
+    });
+    const range = kit.querySelector<HTMLInputElement>('[data-sk-progress]');
+    if (range) {
+      const paint = () => range.style.setProperty('--p', `${range.value}%`);
+      range.addEventListener('input', paint);
+      paint();
+      if (!ctx.reduced) {
+        const state = { v: 0 };
+        gsap.to(state, {
+          v: Number(range.value),
+          duration: 1.6,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: range, start: 'top 85%' },
+          onStart: () => (range.value = '0'),
+          onUpdate: () => {
+            range.value = String(Math.round(state.v));
+            paint();
+          },
+        });
+      }
+    }
+  }
+
   if (ctx.reduced) return;
 
   // Hero stage: laptop rises, side browsers swing in, brand fades; then mouse parallax.

@@ -75,6 +75,21 @@ export default function pennie(ctx: MotionCtx) {
     }
   }
 
+  // User flow: shapes pop in from the top down while each connector draws toward its arrowhead.
+  const flow = document.querySelector<SVGSVGElement>('[data-flow]');
+  if (flow && !reduced) {
+    const edges = Array.from(flow.querySelectorAll<SVGPathElement>('[data-flow-edge]'));
+    const nodes = Array.from(flow.querySelectorAll<SVGGElement>('[data-flow-node]'));
+    const yOf = (el: SVGGraphicsElement) => el.getBBox().y;
+    edges.forEach((e) => e.setAttribute('pathLength', '1'));
+    gsap.set(edges, { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 });
+    gsap.set(nodes, { opacity: 0, scale: 0.85, transformOrigin: '50% 50%' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: flow, start: 'top 75%', toggleActions: 'play none none none' } });
+    const total = flow.viewBox.baseVal.height;
+    nodes.forEach((n) => tl.to(n, { opacity: 1, scale: 1, duration: 0.5, ease: EASE.out }, (yOf(n) / total) * 2.4));
+    edges.forEach((e) => tl.to(e, { opacity: 1, strokeDashoffset: 0, duration: 0.45, ease: EASE.inOut }, (yOf(e) / total) * 2.4 + 0.15));
+  }
+
   // Final insights check off one by one.
   const checks = document.querySelector<HTMLElement>('[data-checks]');
   if (checks) {

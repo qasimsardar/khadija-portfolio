@@ -22,6 +22,21 @@ const screenGroups = [
   { title: 'Settings Screens', note: 'Navigation preferences, saved places, profile and notifications.', sm: true, rows: [[['settings', 'Settings'], ['navigation', 'Navigation'], ['location', 'Location'], ['bookmarks', 'Location bookmarks']], [['bookmark-add', 'Add bookmark'], ['profile', 'Profile'], ['notifications', 'Notifications']]] },
 ];
 
+// Usability test photos, each cropped around the phone so the screen being tested is the subject.
+const tests = [
+  { src: 'gosafe/test-settings.jpg', label: 'Settings', alt: 'A student tapping the Settings screen of the low-fidelity prototype on their phone' },
+  { src: 'gosafe/test-directions.jpg', label: 'Directions', alt: 'A student holding their phone sideways, testing the Directions screen' },
+  { src: 'gosafe/test-help.jpg', label: 'Need help', alt: 'A student pressing Alert my emergency contact on the Do you need help screen' },
+  { src: 'gosafe/test-contacts.jpg', label: 'Contacts', alt: 'A student testing the emergency contacts menu with the phone held sideways' },
+];
+// Numbers counted from the case study itself.
+const nums = [
+  { value: 3, text: 'students interviewed about getting home at night' },
+  { value: 7, text: 'stages mapped on the journey home' },
+  { value: 2, text: 'usability studies, low and high fidelity' },
+  { value: screenGroups.flatMap((g) => g.rows.flat()).length, text: 'high-fidelity screens designed' },
+];
+
 const mainColors = [
   { hex: '#0B1220', name: 'Night' },
   { hex: '#151F32', name: 'Surface' },
@@ -115,7 +130,7 @@ const subColors = [
     <section class="container block" aria-labelledby="journey-title">
       <SectionTitle marker="#3ba776" id="journey-title">Journey Map</SectionTitle>
       <p class="copy narrow" data-reveal>Mapping the trip home showed the lowest point clearly: the <strong>Action</strong> stage, when a student is waiting or walking alone at night.</p>
-      <figure class="plain mt" data-reveal="clip"><Img src="gosafe/journey-map.jpg" alt="Journey map of a student’s nighttime trip home, from deciding to leave to arriving" sizes="(min-width: 1240px) 1180px, 92vw" quality={88} /></figure>
+      <figure class="plain mt" data-reveal="clip"><Img src="gosafe/journey-map-night.png" alt="Journey map of a student’s nighttime trip home, from deciding to leave to arriving" sizes="(min-width: 1240px) 1180px, 92vw" quality={88} /></figure>
     </section>
 
     <!-- KEY INSIGHT -->
@@ -134,9 +149,12 @@ const subColors = [
       <SectionTitle marker="#3ba776" id="opps-title">Design Opportunities</SectionTitle>
       <p class="copy narrow" data-reveal>Using the Fogg Behavior Model, I turned three moments of the journey into nudges that make the safe choice the easy one.</p>
       <ul class="cards mt" data-stagger="0.1">
-        <li class="card" data-tilt><span class="label" style="color:#60A5FA">Intention → Decision</span><h3 class="serif">Feeling overwhelmed</h3><p class="small">One place to see every option, with the best journey planned for you.</p></li>
-        <li class="card" data-tilt><span class="label" style="color:#FCA5A5">Action</span><h3 class="serif">Feeling unsafe</h3><p class="small">A gentle “Are you safe?” check-in when the app notices a long stop.</p></li>
-        <li class="card" data-tilt><span class="label" style="color:#FCD34D">Post-Action</span><h3 class="serif">No voice after</h3><p class="small">Rate &amp; review each trip so the next one can be better.</p></li>
+        <li class="card" data-tilt><span class="tag" style="background:#3B82F6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg></span><span class="label opp" style="color:#60A5FA">Intention → Decision</span><h3 class="serif">Feeling overwhelmed</h3><p class="small">One place to see every option, with the best journey planned for you.</p></li>
+        <li class="card" data-tilt><span class="tag" style="background:#EF4444"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span class="label opp" style="color:#FCA5A5">Action</span><h3 class="serif">Feeling unsafe</h3><p class="small">A gentle “Are you safe?” check-in when the app notices a long stop.</p></li>
+        <li class="card" data-tilt><span class="tag" style="background:#F59E0B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></span><span class="label opp" style="color:#FCD34D">Post-Action</span><h3 class="serif">No voice after</h3><p class="small">Rate &amp; review each trip so the next one can be better.</p></li>
+      </ul>
+      <ul class="nums mt" aria-label="The project in numbers" data-stagger="0.08">
+        {nums.map((n) => <li><b><span data-count={n.value}>{n.value}</span></b><span>{n.text}</span></li>)}
       </ul>
     </section>
 
@@ -144,11 +162,7 @@ const subColors = [
     <section class="container block" aria-labelledby="lofi-title">
       <SectionTitle marker="#3ba776" id="lofi-title">Low Fidelity Prototype</SectionTitle>
       <p class="copy narrow" data-reveal>I started on paper, tested the sketches, and combined the strongest ideas: the emergency contact and safety check became one screen, and the best home layouts merged into one.</p>
-      <div class="lofi-row mt" data-stagger="0.12">
-        <figure class="zoom"><Img src="gosafe/paper-sketches.jpg" alt="Early paper sketches of the GoSafe screens" sizes="(min-width: 900px) 30vw, 92vw" /></figure>
-        <figure class="zoom"><Img src="gosafe/paper-final.jpg" alt="Final paper prototype screens drawn in phone frames" sizes="(min-width: 900px) 30vw, 92vw" /></figure>
-        <figure class="zoom"><Img src="gosafe/lofi-figma.jpg" alt="Low-fidelity wireframes and prototype flow in Figma" sizes="(min-width: 900px) 30vw, 92vw" /></figure>
-      </div>
+      <figure class="lofi-one zoom mt" data-reveal="clip"><Img src="gosafe/paper-final.jpg" alt="Final paper prototype screens drawn in phone frames" sizes="(min-width: 1240px) 1180px, 92vw" quality={88} /></figure>
     </section>
 
     <!-- USABILITY STUDY (low fidelity) -->
@@ -164,7 +178,9 @@ const subColors = [
             <li>Users wanted their emergency contacts visible right away.</li>
           </ul>
         </div>
-        <figure class="study-photos" data-reveal="clip"><Img src="gosafe/testing-photos.jpg" alt="Four photos of students testing the paper prototype on their phones" sizes="(min-width: 900px) 34vw, 92vw" /></figure>
+        <div class="study-photos" data-stagger="0.08">
+          {tests.map((t) => <figure class="zoom"><Img src={t.src} alt={t.alt} sizes="(min-width: 900px) 260px, 46vw" quality={88} /><figcaption class="label">{t.label}</figcaption></figure>)}
+        </div>
         <div class="study-more" data-reveal>
           <h3 class="subhead">Improvements</h3>
           <p class="copy">I fixed navigation and button functionality, improved text visibility, put the most recent contact on top, and added a quick-call 911 option.</p>
@@ -175,7 +191,7 @@ const subColors = [
     <!-- USER FLOW -->
     <section class="container block" aria-labelledby="flow-title">
       <SectionTitle marker="#3ba776" id="flow-title">User Flow</SectionTitle>
-      <figure class="plain" data-reveal="clip"><Img src="gosafe/userflow.jpg" alt="Final GoSafe user flow from sign-up to arriving home safely" sizes="(min-width: 1240px) 1180px, 92vw" quality={88} /></figure>
+      <figure class="plain" data-reveal="clip"><Img src="gosafe/userflow-night.png" alt="Final GoSafe user flow from sign-up to arriving home safely" sizes="(min-width: 1240px) 1180px, 92vw" quality={88} /></figure>
     </section>
 
     <!-- LOGO -->
@@ -340,16 +356,23 @@ const subColors = [
   @keyframes sheen { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(100%); } }
 
   /* low fi: one row of three */
-  .lofi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); }
-  .lofi-row figure { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #111; }
-  .lofi-row :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .lofi-one { border-radius: 18px; overflow: hidden; }
+  .lofi-one :global(img) { display: block; width: 100%; height: auto; }
+  .opp { display: block; margin-top: 18px; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; }
+  .nums li { border-top: 2px solid var(--green); padding-top: 16px; }
+  .nums b { display: block; font-weight: 300; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); letter-spacing: -.04em; line-height: 1; color: #fff; }
+  .nums li > span { display: block; margin-top: 10px; font-size: var(--fs-small); line-height: 1.5; color: rgba(255,255,255,.72); }
   .zoom :global(img) { transition: transform 1.1s var(--ease-out); }
   .zoom:hover :global(img) { transform: scale(1.06); }
 
   /* usability study: photos end at the bottom of the insights; improvements run full width below */
   .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); column-gap: clamp(28px, 4vw, 48px); align-items: stretch; }
-  .study-photos { position: relative; border-radius: 20px; overflow: hidden; min-height: 280px; }
-  .study-photos :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Four test photos as square tiles, each framed on the phone screen. */
+  .study-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-self: center; }
+  .study-photos figure { position: relative; margin: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 1; }
+  .study-photos :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .study-photos figcaption { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(11,18,32,.78); color: #fff; backdrop-filter: blur(6px); }
   .study-more { grid-column: 1 / -1; }
   .bullets { list-style: none; }
   .bullets li { position: relative; padding-left: 26px; margin-bottom: 10px; }
@@ -408,12 +431,13 @@ const subColors = [
   @media (max-width: 900px) {
     .intro-copy, .problem, .specimen, .closing { grid-template-columns: 1fr; }
     .title { font-size: clamp(3.6rem, 18vw, 6rem); }
-    .cards, .quotes, .lofi-row { grid-template-columns: 1fr; }
+    .cards, .quotes { grid-template-columns: 1fr; }
+    .nums { grid-template-columns: 1fr 1fr; }
     .palette { grid-template-columns: repeat(2, 1fr); }
     .palette.sub { grid-template-columns: repeat(3, 1fr); }
     .tilt { min-height: 420px; }
     .study { grid-template-columns: 1fr; }
-    .study-photos { min-height: 0; aspect-ratio: 1; margin-top: 24px; }
+    .study-photos { margin-top: 24px; }
     .duo { height: 540px; margin-top: 56px; }
     .duo-back, .duo-front { width: 170px; }
   }

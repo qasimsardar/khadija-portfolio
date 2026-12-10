@@ -24,15 +24,60 @@ const stats = [
   { value: 60, prefix: '<', suffix: '%', text: 'enrollment and literacy rates in Pakistan' },
   { value: 2, prefix: '~', suffix: '%', text: 'of Pakistan’s GDP is spent on education' },
 ];
+// Card icons: inline 24px stroke paths.
+const icon = {
+  group: '<circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"></path><circle cx="17" cy="9" r="2.6"></circle><path d="M16.5 14.7c2.5.2 4.1 2 4.5 4.8"></path>',
+  book: '<path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5z"></path><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"></path>',
+  globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"></path>',
+  cap: '<path d="M2 9.5 12 5l10 4.5L12 14z"></path><path d="M6 11.5v4.2c1.7 1.5 3.7 2.3 6 2.3s4.3-.8 6-2.3v-4.2"></path><path d="M22 9.5v5"></path>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path>',
+  store: '<path d="M4 9.5 5.5 4h13L20 9.5"></path><path d="M4 9.5c0 1.5 1.2 2.5 2.7 2.5S9.3 11 9.3 9.5c0 1.5 1.2 2.5 2.7 2.5s2.7-1 2.7-2.5c0 1.5 1.2 2.5 2.6 2.5S20 11 20 9.5"></path><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"></path>',
+  rocket: '<path d="M12 15c-1.5-1-2.5-2-3-3 1-5 4-8 10-9-1 6-4 9-7 12z"></path><path d="M9 12H5l2.5-3.5H11M12 15v4l3.5-2.5V13"></path><path d="M5.5 16.5C4 17 3.5 19 3.5 20.5 5 20.5 7 20 7.5 18.5"></path>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"></path>',
+  loop: '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 3v3.7h-3.7M6 21v-3.7h3.7"></path>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"></path>',
+  arrowUp: '<path d="M12 19V5M6 11l6-6 6 6"></path>',
+  home: '<path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"></path>',
+  pencil: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"></path><path d="m13.5 7 3 3"></path>',
+  plus: '<circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v8M8 12h8"></path>',
+  search: '<circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 5 5"></path>',
+  user: '<circle cx="12" cy="8.5" r="3.8"></circle><path d="M4.5 20c1-3.8 3.9-5.8 7.5-5.8s6.5 2 7.5 5.8"></path>',
+};
+// Live UI kit: tabs and tools from the Figma kit, drawn as SVG so they can respond.
+const kitTabs = [
+  { label: 'Home', icon: icon.home },
+  { label: 'Learn', icon: icon.cap },
+  { label: 'Showcase', icon: icon.store },
+  { label: 'Circle', icon: icon.group },
+];
+const kitTools = [
+  { label: 'Edit', icon: icon.pencil },
+  { label: 'Add', icon: icon.plus },
+  { label: 'Search', icon: icon.search },
+  { label: 'Profile', icon: icon.user },
+];
+const kitSwatches = ['#0B966C', '#FF7C4B', '#B2C3F7', '#FBBA4E', '#F7F4F1'];
 const benchmarks = [
-  { name: 'Self-Help Groups', works: 'Peer-led, community-owned and personal. Members teach each other relevant skills.', improve: 'Irregular meetings and weak organization.' },
-  { name: 'Taleemabad', works: 'National-standard textbooks, AI teaching support and modular training.', improve: 'Teaches subjects more than skills, and needs digital access.' },
-  { name: 'WWOOF', works: 'A digital platform that connects people in person around hands-on skills.', improve: 'The same model could work for education with a standard program.' },
+  { name: 'Self-Help Groups', icon: icon.group, color: '#0B966C', works: 'Peer-led, community-owned and personal. Members teach each other relevant skills.', improve: 'Irregular meetings and weak organization.' },
+  { name: 'Taleemabad', icon: icon.book, color: '#313484', works: 'National-standard textbooks, AI teaching support and modular training.', improve: 'Teaches subjects more than skills, and needs digital access.' },
+  { name: 'WWOOF', icon: icon.globe, color: '#FF7C4B', works: 'A digital platform that connects people in person around hands-on skills.', improve: 'The same model could work for education with a standard program.' },
 ];
 const stakeholders = [
-  { level: 'Primary users', title: 'Learners', text: 'Underprivileged teens and adults who never went to school and want income-generating skills.', color: '#FBBA4E' },
-  { level: 'Secondary users', title: 'Instructors', text: 'Artisans, craftsmen, professionals, NGOs and community service organizations.', color: '#0B966C' },
-  { level: 'Tertiary users', title: 'Community', text: 'Locals who provide space, program directors, store owners in cities and customers.', color: '#FF7C4B' },
+  { level: 'Primary users', icon: icon.cap, title: 'Learners', text: 'Underprivileged teens and adults who never went to school and want income-generating skills.', color: '#FBBA4E' },
+  { level: 'Secondary users', icon: icon.tool, title: 'Instructors', text: 'Artisans, craftsmen, professionals, NGOs and community service organizations.', color: '#0B966C' },
+  { level: 'Tertiary users', icon: icon.store, title: 'Community', text: 'Locals who provide space, program directors, store owners in cities and customers.', color: '#FF7C4B' },
+];
+const impact = [
+  { title: 'Deployment', icon: icon.rocket, color: '#0B966C', text: 'The website, brochure and app are the starting point, connecting vendors, students, craftsmen and businesses in one place.' },
+  { title: 'Inclusion', icon: icon.heart, color: '#FF7C4B', text: 'Digital and physical formats reach everyone, and local leadership keeps the program rooted in local culture.' },
+  { title: 'Resources', icon: icon.loop, color: '#313484', text: 'Local businesses and skilled community members teach. Products cover costs, so nothing goes to waste.' },
+];
+// Numbers taken from the system itself.
+const impactNums = [
+  { value: 0, prefix: 'Rs ', text: 'workshop fee for learners' },
+  { value: 3, text: 'products each learner makes to pay for a class' },
+  { value: 3, text: 'user groups served: learners, instructors and community' },
+  { value: 3, text: 'touchpoints: website, brochure and film' },
 ];
 const colors = [
   { hex: '#0B966C', name: 'Growth', ink: '#fff' },
@@ -118,7 +163,7 @@ const hifi = [
       <SectionTitle marker="#0B966C" id="bench-title">Benchmarking</SectionTitle>
       <p class="copy narrow" data-reveal>We studied existing education services and community programs in Pakistan and abroad to find what works and where the gaps are. Most focus on school subjects and need devices many people can’t afford.</p>
       <ul class="cards mt" data-stagger="0.1">
-        {benchmarks.map((b) => <li data-tilt><h3 class="serif">{b.name}</h3><dl><dt>Works well</dt><dd>{b.works}</dd><dt>Could improve</dt><dd>{b.improve}</dd></dl></li>)}
+        {benchmarks.map((b) => <li data-tilt><div class="ico card-ico" style={`background:${b.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={b.icon} /></div><h3 class="serif">{b.name}</h3><dl><dt><svg class="mini good" viewBox="0 0 24 24" aria-hidden="true" set:html={icon.check} />Works well</dt><dd>{b.works}</dd><dt><svg class="mini better" viewBox="0 0 24 24" aria-hidden="true" set:html={icon.arrowUp} />Could improve</dt><dd>{b.improve}</dd></dl></li>)}
       </ul>
     </section>
 
@@ -126,7 +171,7 @@ const hifi = [
     <section class="container block" aria-labelledby="stake-title">
       <SectionTitle marker="#0B966C" id="stake-title">Stakeholders</SectionTitle>
       <ul class="cards" data-stagger="0.1">
-        {stakeholders.map((st) => <li data-tilt><span class="num"><span class="dot" style={`background:${st.color}`}></span>{st.level}</span><h3 class="serif">{st.title}</h3><p class="small">{st.text}</p></li>)}
+        {stakeholders.map((st) => <li data-tilt><div class="ico card-ico" style={`background:${st.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={st.icon} /></div><span class="num"><span class="dot" style={`background:${st.color}`}></span>{st.level}</span><h3 class="serif">{st.title}</h3><p class="small">{st.text}</p></li>)}
       </ul>
     </section>
 
@@ -217,7 +262,67 @@ const hifi = [
     <!-- UI KIT -->
     <section class="container block" aria-labelledby="ui-title">
       <SectionTitle marker="#0B966C" id="ui-title">UI Kit</SectionTitle>
-      <figure class="frame" data-reveal="clip"><Img src="skillender/brand-kit.jpg" alt="SkilLender brand and UI kit: logo variations, Montserrat typography, color palette, icons, buttons, progress bar and dropdown" sizes="(min-width: 1100px) 1000px, 92vw" quality={90} /></figure>
+      <p class="copy narrow" data-reveal>The components are live: switch tabs, follow a profile, drag the progress bar or pick a skill level.</p>
+      <div class="kit mt" data-sk-kit>
+        <div class="kit-col kit-logo" data-reveal>
+          <p class="kit-label">Logo</p>
+          <div class="kit-mark" data-sk-logo><Img src="skillender/logo-mark.png" alt="SkilLender logo mark" sizes="180px" quality={90} /></div>
+          <p class="kit-word">SkilLender</p>
+          <div class="kit-variants">
+            <Img class="kv-mint" src="skillender/logo-mint.png" alt="Logo in light mint tones" sizes="120px" quality={90} />
+            <Img class="kv-tile" src="skillender/logo-tile.png" alt="Logo as a dark green app tile" sizes="140px" quality={90} />
+          </div>
+        </div>
+
+        <div class="kit-col" data-reveal>
+          <p class="kit-label">Typography</p>
+          <p class="kit-type">Montserrat <b>Aa1</b></p>
+          <p class="kit-glyphs">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz !@#$%^&amp;*()</p>
+          <p class="kit-label kit-gap">Color palette</p>
+          <ul class="kit-swatches">
+            {kitSwatches.map((c) => <li style={`--c:${c}`}><span>{c}</span></li>)}
+          </ul>
+        </div>
+
+        <div class="kit-col" data-reveal>
+          <p class="kit-label">UI Kit</p>
+          <div class="kit-tabs" role="tablist" aria-label="Navigation tabs">
+            {kitTabs.map((t, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-sk-tab><svg viewBox="0 0 24 24" aria-hidden="true" set:html={t.icon} /><span>{t.label}</span></button>)}
+          </div>
+          <div class="kit-tools">
+            {kitTools.map((t) => <button type="button" aria-label={t.label}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={t.icon} /></button>)}
+          </div>
+          <div class="kit-buttons">
+            <button type="button" class="kb outline">Partner as an educator</button>
+            <button type="button" class="kb solid">Join the Community</button>
+          </div>
+          <div class="kit-buttons">
+            <button type="button" class="kb outline sm">View Profile</button>
+            <button type="button" class="kb solid sm" aria-pressed="false" data-sk-follow>Follow</button>
+          </div>
+          <label class="kit-progress">
+            <span class="visually-hidden">Course progress</span>
+            <input type="range" min="0" max="100" value="62" data-sk-progress />
+          </label>
+          <div class="kit-arrows" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+            <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"></path></svg>
+          </div>
+          <label class="kit-select">
+            <span class="visually-hidden">Skill level</span>
+            <select>
+              <option>Skill Level</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+          </label>
+        </div>
+      </div>
     </section>
 
     <!-- HIGH FIDELITY WEBSITE -->
@@ -285,10 +390,11 @@ const hifi = [
     <section class="container block" aria-labelledby="impact-title">
       <SectionTitle marker="#0B966C" id="impact-title">Impact</SectionTitle>
       <ul class="cards" data-stagger="0.1">
-        <li data-tilt><span class="num">01</span><h3 class="serif">Deployment</h3><p class="small">The website, brochure and app are the starting point, connecting vendors, students, craftsmen and businesses in one place.</p></li>
-        <li data-tilt><span class="num">02</span><h3 class="serif">Inclusion</h3><p class="small">Digital and physical formats reach everyone, and local leadership keeps the program rooted in local culture.</p></li>
-        <li data-tilt><span class="num">03</span><h3 class="serif">Resources</h3><p class="small">Local businesses and skilled community members teach. Products cover costs, so nothing goes to waste.</p></li>
+        {impact.map((m, i) => <li data-tilt><div class="ico card-ico" style={`background:${m.color}`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={m.icon} /></div><span class="num">0{i + 1}</span><h3 class="serif">{m.title}</h3><p class="small">{m.text}</p></li>)}
       </ul>
+      <div class="stats mt" data-stagger="0.1">
+        {impactNums.map((st) => <div class="stat"><b>{st.prefix ?? ''}<span data-count={st.value}>{st.value}</span></b><span>{st.text}</span></div>)}
+      </div>
     </section>
 
     <!-- REFLECTION -->
@@ -388,6 +494,12 @@ const hifi = [
   .num { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .08em; color: var(--green); font-weight: 500; text-transform: uppercase; }
   .cards dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(35,38,59,.56); margin-top: 12px; }
   .cards dd { margin: 4px 0 0; font-size: var(--fs-small); line-height: 1.55; color: rgba(35,38,59,.8); }
+  .card-ico { transition: transform .6s var(--ease-out); }
+  .cards li:hover .card-ico { transform: rotate(-8deg) scale(1.08); }
+  .cards dt { display: flex; align-items: center; gap: 6px; }
+  .mini { width: 14px; height: 14px; flex: none; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mini.good { stroke: var(--green); }
+  .mini.better { stroke: var(--orange); }
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
 
   /* loop */
@@ -434,6 +546,61 @@ const hifi = [
   .typescale > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .typescale > div:last-child { border-bottom: 0; }
 
+  /* Live UI kit: sits straight on the page with no frame or side rules, so it reads as part of the page. */
+  .kit { display: grid; grid-template-columns: 0.8fr 1fr 1.2fr; gap: clamp(32px, 4vw, 64px); align-items: start; }
+  .kit-label { font-weight: 300; font-size: clamp(1.15rem, 1rem + .4vw, 1.45rem); letter-spacing: .02em; text-transform: uppercase; color: #23263b; margin-bottom: 22px; }
+  .kit-gap { margin-top: clamp(32px, 4vw, 48px); }
+  .kit-logo { display: grid; justify-items: center; text-align: center; }
+  .kit-logo .kit-label { justify-self: start; }
+  .kit-mark { width: clamp(120px, 12vw, 180px); }
+  .kit-mark :global(img), .kit-variants :global(img) { display: block; width: 100%; height: auto; }
+  .kit-word { font-weight: 900; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.2rem); color: #1a4331; letter-spacing: -.01em; margin-top: 10px; }
+  .kit-variants { display: flex; gap: 18px; align-items: center; justify-content: center; width: 100%; max-width: 280px; margin-top: 28px; }
+  .kit-variants :global(.kv-mint) { width: 44% !important; }
+  .kit-variants :global(.kv-tile) { width: 50% !important; }
+  .kit-variants :global(img) { transition: transform .6s var(--ease-out); }
+  .kit-variants :global(img:hover) { transform: translateY(-6px) rotate(-3deg); }
+  .kit-type { white-space: nowrap; font-size: clamp(1.8rem, 1.1rem + 1.5vw, 2.7rem); letter-spacing: -.01em; line-height: 1.1; color: #23263b; }
+  .kit-type b { font-weight: 800; margin-left: .3em; }
+  .kit-glyphs { margin-top: 14px; font-size: var(--fs-small); line-height: 1.5; color: rgba(35,38,59,.8); max-width: 30ch; }
+  .kit-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; max-width: 330px; }
+  .kit-swatches li { position: relative; aspect-ratio: 1; border-radius: 12px; background: var(--c); border: 1px solid rgba(35,38,59,.18); cursor: default; transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+  .kit-swatches li:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 18px 30px -16px rgba(35,38,59,.5); }
+  .kit-swatches span { position: absolute; left: 8px; bottom: 6px; font-family: var(--font-mono); font-size: 11px; color: #23263b; background: rgba(255,255,255,.85); padding: 2px 6px; border-radius: 6px; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s; }
+  .kit-swatches li:hover span { opacity: 1; transform: none; }
+  .kit svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .kit button { font: inherit; cursor: pointer; }
+  .kit-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
+  .kit-tabs button { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 0; border-radius: 12px; background: none; color: rgba(26,67,49,.32); font-size: 12px; transition: color .3s, background .3s; }
+  .kit-tabs button svg { width: 22px; height: 22px; transition: transform .4s var(--ease-out); }
+  .kit-tabs button:hover { color: rgba(26,67,49,.7); }
+  .kit-tabs button[aria-selected='true'] { color: #1a4331; background: rgba(11,150,108,.1); }
+  .kit-tabs button[aria-selected='true'] svg { transform: translateY(-2px); }
+  .kit-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 30px; }
+  .kit-tools button { display: grid; place-items: center; height: 44px; border: 0; border-radius: 12px; background: none; color: rgba(26,67,49,.35); transition: color .3s, background .3s; }
+  .kit-tools button:hover, .kit-tools button:focus-visible { color: #1a4331; background: rgba(11,150,108,.1); }
+  .kit-tools svg { width: 20px; height: 20px; }
+  .kit-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .kb { border-radius: 6px; padding: 12px 20px; font-size: 15px !important; line-height: 1.2; border: 1px solid var(--green); transition: background .3s, color .3s, transform .3s var(--ease-out), box-shadow .3s; }
+  .kb.sm { padding: 8px 14px; font-size: 13px !important; }
+  .kb.outline { background: transparent; color: var(--green); }
+  .kb.outline:hover { background: rgba(11,150,108,.08); }
+  .kb.solid { background: var(--green); color: #fff; }
+  .kb:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgba(11,150,108,.8); }
+  .kb[aria-pressed='true'] { background: #fff; color: var(--green); }
+  .kit-progress { display: block; margin: 22px 0 18px; max-width: 300px; }
+  .kit-progress input { width: 100%; height: 6px; appearance: none; -webkit-appearance: none; border-radius: 3px; cursor: pointer; background: linear-gradient(90deg, var(--green) var(--p, 62%), #fff var(--p, 62%)); box-shadow: inset 0 0 0 1px rgba(35,38,59,.08); }
+  .kit-progress input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(35,38,59,.3); }
+  .kit-progress input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--green); border: 3px solid #fff; }
+  .kit-arrows { display: flex; gap: 18px; color: var(--green); margin-bottom: 18px; }
+  .kit-arrows svg { width: 20px; height: 20px; transition: transform .4s var(--ease-out); }
+  .kit-arrows svg:nth-child(1):hover { transform: translateX(4px); }
+  .kit-arrows svg:nth-child(2):hover { transform: translateX(-4px); }
+  .kit-arrows svg:nth-child(3):hover, .kit-arrows svg:nth-child(5):hover { transform: translateY(4px); }
+  .kit-arrows svg:nth-child(4):hover { transform: translateY(-4px); }
+  .kit-select { position: relative; display: block; max-width: 300px; color: var(--green); }
+  .kit-select select { width: 100%; appearance: none; -webkit-appearance: none; padding: 10px 40px 10px 12px; border: 1px solid var(--green); border-radius: 6px; background: transparent; color: var(--green); font: inherit; font-size: 13px; cursor: pointer; }
+  .kit-select svg { position: absolute; right: 12px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; pointer-events: none; }
   .frame { border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
   .frame :global(img) { display: block; width: 100%; height: auto; }
 
@@ -472,7 +639,7 @@ const hifi = [
   @media (max-width: 900px) {
     .intro-copy, .problem, .specimen, .devices, .spreads, .sketches { grid-template-columns: 1fr; }
     .title { font-size: clamp(3rem, 15vw, 5rem); }
-    .cards, .loop { grid-template-columns: 1fr; }
+    .cards, .loop, .kit { grid-template-columns: 1fr; }
     .stats, .pages { grid-template-columns: 1fr 1fr; }
     .step { margin: 0 0 30px; }
     .step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -28px; transform: translateX(-50%); animation: none; }

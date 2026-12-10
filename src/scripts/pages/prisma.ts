@@ -119,9 +119,29 @@ export default function prisma(ctx: MotionCtx) {
       const c = items[i]?.style.getPropertyValue('--c');
       if (ring && c) ring.style.setProperty('--ring', c);
     };
-    items.forEach((item, i) => {
-      ScrollTrigger.create({ trigger: item, start: 'top center', end: 'bottom center', onToggle: (self) => self.isActive && activate(i) });
-    });
+    // One scroll listener drives both sides: the feature whose text is nearest the middle of the screen is the
+    // active one, so the dark text and the phone screen always change at the same moment.
+    let current = -1;
+    const sync = () => {
+      const mid = window.innerHeight / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      items.forEach((item, i) => {
+        // Centre of the visible text block (number down to the last bullet).
+        const top = (item.querySelector('.feature-num') ?? item).getBoundingClientRect().top;
+        const bottom = (item.querySelector('.feature-points') ?? item).getBoundingClientRect().bottom;
+        const d = Math.abs((top + bottom) / 2 - mid);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      if (best !== current) {
+        current = best;
+        activate(best);
+      }
+    };
+    ScrollTrigger.create({ trigger: walk, start: 'top bottom', end: 'bottom top', onUpdate: sync, onRefresh: sync });
     activate(0);
     const device = walk.querySelector('.walk-device');
     if (device && !reduced) {

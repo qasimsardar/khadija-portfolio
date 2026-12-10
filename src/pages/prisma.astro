@@ -59,10 +59,30 @@ const gallerySmall = {
 };
 // App design: screens exported from Figma at 1x, upscaled 2x for the image pipeline (src/assets/prisma/screens).
 const screen = (name: string) => `prisma/screens/${name}.webp`;
+// Icons are inline 24px stroke paths: megaphone, speaker, pen tool.
 const overview = [
-  { label: 'Challenge', text: 'Fitness and dance instructors shout over loud music for hours, which strains their voice and still leaves the back of the room guessing.' },
-  { label: 'Solution', text: 'A portable triangular speaker with hands-free voice amplification and RGB lighting, plus a companion app that controls it all from one screen.' },
-  { label: 'My role', text: 'User research, ideation, branding, CAD, a working prototype, packaging, and the UX and UI of the companion app.' },
+  {
+    label: 'Challenge',
+    icon: '<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7M20 6a9 9 0 0 1 0 12"/>',
+    text: 'Fitness and dance instructors shout over loud music for hours, which strains their voice and still leaves the back of the room guessing.',
+  },
+  {
+    label: 'Solution',
+    icon: '<path d="M12 3.5 21 19.5H3z"/><circle cx="12" cy="14.5" r="2.4"/><path d="M12 9v.01"/>',
+    text: 'A portable triangular speaker with hands-free voice amplification and RGB lighting, plus a companion app that controls it all from one screen.',
+  },
+  {
+    label: 'My role',
+    icon: '<path d="m12 19 7-7 3 3-7 7z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    text: 'User research, ideation, branding, CAD, a working prototype, packaging, and the UX and UI of the companion app.',
+  },
+];
+// Numbers counted from the case study itself.
+const overviewStats = [
+  { value: 3, label: 'Research sources', note: 'Surveys, Reddit and instructor insights' },
+  { value: 5, label: 'Instructor needs', note: 'Turned into the product brief' },
+  { value: 12, label: 'Build stages documented', note: 'From printed parts to wired electronics' },
+  { value: 11, label: 'App screens', note: 'Designed for the companion app' },
 ];
 const uxGoals = [
   { title: 'Hands-free first', text: 'Voice lowers the music automatically, with no tap needed.' },
@@ -169,12 +189,26 @@ const wallCols = [
         {
           overview.map((o) => (
             <div class="ov-item">
-              <dt class="label">{o.label}</dt>
+              <dt class="label">
+                <span class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={o.icon} /></span>
+                {o.label}
+              </dt>
               <dd>{o.text}</dd>
             </div>
           ))
         }
       </dl>
+      <ul class="ov-stats" aria-label="The project in numbers" data-stagger="0.08">
+        {
+          overviewStats.map((st) => (
+            <li>
+              <b><span data-count={st.value}>{st.value}</span></b>
+              <span class="ov-stat-label">{st.label}</span>
+              <span class="ov-stat-note">{st.note}</span>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="container" aria-labelledby="research">
@@ -349,8 +383,6 @@ const wallCols = [
 
     <!-- App Design -->
     <section class="app" aria-labelledby="app">
-      <div class="app-glow" aria-hidden="true" data-parallax="0.18"><span></span></div>
-
       <div class="container app-intro">
         <SectionTitle marker={marker} led id="app">App Design</SectionTitle>
         <div class="app-lead">
@@ -416,7 +448,7 @@ const wallCols = [
           <h3 class="block-title" data-reveal>Everything the speaker does, one glance away</h3>
         </header>
         <div class="anatomy" data-pr-anatomy>
-          <div class="device device-lg" data-tilt="6">
+          <div class="device device-lg snug" data-tilt="6">
             <Img src={screen('home')} alt="Prisma home screen: speaker connected, quick tiles for music, light, microphone and timer, voice-over feedback, playback and battery" sizes="(min-width: 900px) 300px, 60vw" quality={90} />
           </div>
           <ul class="callouts">
@@ -447,7 +479,7 @@ const wallCols = [
             <div class="walk-sticky">
               <div class="walk-ring" data-pr-ring></div>
               <div class="device device-lg walk-device">
-                {features.map((f, i) => <div class:list={['walk-screen', { 'is-active': i === 0 }]} data-pr-screen={i}><Img src={screen(f.file)} alt="" sizes="(min-width: 900px) 300px, 60vw" quality={90} /></div>)}
+                {features.map((f, i) => <div class:list={['walk-screen', { 'is-active': i === 0 }]} data-pr-screen={i}><Img src={screen(f.file)} alt="" sizes="(min-width: 900px) 300px, 60vw" quality={90} eager /></div>)}
               </div>
               <ol class="walk-dots">
                 {features.map((f, i) => <li class:list={{ 'is-active': i === 0 }} data-pr-dot={i} style={`--c: ${f.color}`}></li>)}
@@ -457,7 +489,7 @@ const wallCols = [
           <ol class="walk-list">
             {
               features.map((f, i) => (
-                <li class="walk-item" data-pr-feature={i} style={`--c: ${f.color}`}>
+                <li class:list={['walk-item', { 'is-active': i === 0 }]} data-pr-feature={i} style={`--c: ${f.color}`}>
                   <div class="device walk-inline">
                     <Img src={screen(f.file)} alt={f.alt} sizes="70vw" quality={90} />
                   </div>
@@ -488,8 +520,8 @@ const wallCols = [
                   <div class="device pair-a" data-pr-phone>
                     <Img src={screen(p.a.file)} alt={p.a.alt} sizes="(min-width: 900px) 210px, 40vw" quality={90} />
                   </div>
-                  <svg class="pair-arrow" viewBox="0 0 60 30" aria-hidden="true">
-                    <path d="M2 24 C 18 2, 40 2, 56 16 M48 9 L57 17 L46 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" data-pr-arrow />
+                  <svg class="pair-arrow" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 6 H96 M90 1 L97 6 L90 11" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke" data-pr-arrow />
                   </svg>
                   <div class="device pair-b" data-pr-phone>
                     <Img src={screen(p.b.file)} alt={p.b.alt} sizes="(min-width: 900px) 210px, 40vw" quality={90} />
@@ -1042,10 +1074,79 @@ const wallCols = [
   }
 
   .ov-item dt {
-    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
     color: var(--prisma);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+
+  .ov-ico {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(221, 24, 134, 0.14), rgba(62, 130, 196, 0.14));
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .ov-item:hover .ov-ico {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .ov-ico svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--prisma);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ov-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    margin: clamp(36px, 4vw, 56px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ov-stats li {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding-top: 18px;
+    border-top: 2px solid;
+    border-image: linear-gradient(90deg, #dd1886, #7d4c9e, #3e82c4) 1;
+  }
+
+  .ov-stats b {
+    font-weight: 300;
+    font-size: clamp(2.6rem, 2rem + 2.2vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: linear-gradient(90deg, #dd1886, #3e82c4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ov-stat-label {
+    color: var(--page-fg);
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .ov-stat-note {
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+    line-height: 1.5;
   }
 
   .ov-item dd {
@@ -1067,26 +1168,6 @@ const wallCols = [
     position: relative;
     overflow: clip;
     color: var(--body-fg);
-  }
-
-  .app-glow {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .app-glow span {
-    position: absolute;
-    top: 6%;
-    left: 50%;
-    width: min(1100px, 120vw);
-    aspect-ratio: 1;
-    translate: -50% 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, #dd1886, #7d4c9e, #3e82c4, #2ee6c9, #7d4c9e, #dd1886);
-    filter: blur(140px);
-    opacity: 0.1;
-    animation: sweep-spin 24s linear infinite;
   }
 
   .app > * {
@@ -1183,6 +1264,7 @@ const wallCols = [
   }
 
   /* Phone mockup built in CSS: graphite bezel, side keys and a soft RGB under-glow. */
+  /* Phone mockup built in CSS: graphite bezel, side keys and a soft RGB under-glow. */
   .device {
     position: relative;
     padding: 3.2%;
@@ -1219,6 +1301,25 @@ const wallCols = [
     display: block;
     width: 100%;
     height: auto;
+    border-radius: 12% / 5.6%;
+  }
+
+  /* Annotated home screen: no bezel, just the screen itself with a soft shadow. */
+  .device.snug {
+    padding: 0;
+    border-radius: 12% / 5.6%;
+    background: none;
+    box-shadow:
+      0 30px 50px -22px rgba(20, 20, 30, 0.45),
+      0 0 46px -14px rgba(125, 76, 158, 0.45);
+  }
+
+  .device.snug::before,
+  .device.snug::after {
+    display: none;
+  }
+
+  .device.snug :global(img) {
     border-radius: 12% / 5.6%;
   }
 
@@ -1297,7 +1398,8 @@ const wallCols = [
     top: var(--y);
     display: flex;
     align-items: center;
-    width: calc(50% - clamp(240px, 30vw, 330px) * 0.18);
+    /* Ends just outside the phone's edge, so each line meets the side of the phone, not the screen. */
+    width: calc(50% - clamp(240px, 30vw, 330px) / 2 - 6px);
     translate: 0 -50%;
   }
 
@@ -1389,8 +1491,8 @@ const wallCols = [
   .walk-screen {
     grid-area: 1 / 1;
     opacity: 0;
-    transform: scale(0.96);
-    transition: opacity 0.6s ease, transform 0.8s var(--ease-out);
+    transform: scale(0.97);
+    transition: opacity 0.35s ease, transform 0.5s var(--ease-out);
   }
 
   .walk-screen.is-active {
@@ -1429,9 +1531,9 @@ const wallCols = [
     display: grid;
     align-content: center;
     gap: 14px;
-    min-height: 78vh;
-    opacity: 0.28;
-    transition: opacity 0.6s ease;
+    min-height: 72vh;
+    opacity: 0.22;
+    transition: opacity 0.35s ease;
   }
 
   .walk-item.is-active,
@@ -1504,7 +1606,8 @@ const wallCols = [
   }
 
   .pair-arrow {
-    width: clamp(30px, 4vw, 54px);
+    width: clamp(24px, 3vw, 44px);
+    height: 12px;
     color: #c06ad0;
     overflow: visible;
   }
@@ -1787,6 +1890,10 @@ const wallCols = [
 
     .ov-grid {
       grid-template-columns: 1fr;
+    }
+
+    .ov-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

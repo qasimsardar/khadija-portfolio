@@ -9,4 +9,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   devToolbar: { enabled: false },
+  // Pre-bundle the animation libraries when the dev server starts, so Vite never re-optimizes them
+  // mid-session (that leaves the page requesting stale files: 504 "Outdated Optimize Dep", and no motion).
+  vite: { optimizeDeps: { include: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText', 'lenis'] } },
 });

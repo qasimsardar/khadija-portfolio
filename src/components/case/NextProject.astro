@@ -1,13 +1,35 @@
 ---
 import Img from '../Img.astro';
-import { nextProject } from '../../data/projects';
+import { nextProject, projects } from '../../data/projects';
 
 interface Props {
   current: string;
 }
 
 const n = nextProject(Astro.props.current);
+const current = projects.find((p) => p.slug === Astro.props.current);
+const book = current?.processBook;
 ---
+
+{
+  book && (
+    <section class="book container" style={`--book-accent: ${current!.accent}`} aria-label="Process book">
+      <a class="book-link" href={book.href} target="_blank" rel="noopener" data-cursor="Open" data-reveal>
+        <span class="book-text">
+          <span class="label">The full story</span>
+          <span class="book-title">Every sketch, test and iteration is in the {current!.name} process book.</span>
+        </span>
+        <span class="book-cta">
+          <span class="book-btn">
+            Open the process book
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </span>
+          <span class="book-host label">Opens in {book.host}, new tab</span>
+        </span>
+      </a>
+    </section>
+  )
+}
 
 <section class="next" data-accent={n.accent} style={`--next-bg: ${n.tone.bg}; --next-ink: ${n.tone.ink}`} aria-label="Next project">
   <a class="next-link" href={n.href} data-cursor="Next">
@@ -23,6 +45,93 @@ const n = nextProject(Astro.props.current);
 </section>
 
 <style>
+  .book {
+    margin-top: clamp(48px, 7vw, 112px);
+  }
+
+  .book-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px clamp(32px, 5vw, 80px);
+    padding-top: clamp(28px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .book-text {
+    display: grid;
+    gap: 14px;
+  }
+
+  .book-text .label {
+    color: var(--book-accent);
+  }
+
+  .book-title {
+    max-width: 22ch;
+    font-weight: 300;
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .book-cta {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+  }
+
+  .book-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    background: var(--book-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--fs-small);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+
+  .book-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .book-link:hover .book-btn,
+  .book-link:focus-visible .book-btn {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px -18px var(--book-accent);
+  }
+
+  .book-link:hover .book-btn svg,
+  .book-link:focus-visible .book-btn svg {
+    transform: translate(3px, -3px);
+  }
+
+  .book-host {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 720px) {
+    .book-link {
+      grid-template-columns: 1fr;
+    }
+
+    .book-cta {
+      justify-items: start;
+    }
+  }
+
   .next {
     margin-top: var(--section-gap);
     background: var(--next-bg);
