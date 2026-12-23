@@ -301,8 +301,7 @@ const colours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '
       <SectionTitle marker={marker} id="ranking">Reprioritization Exercise</SectionTitle>
       <div class="ranking">
         <p class="lead">After living with a wheelchair and a walker, we ranked what matters. <strong>The same three came out on top.</strong></p>
-        <figure class="slope" data-slope>
-          <div class="slope-head"><span class="label">Iris, wheelchair</span><span class="label">Serena, walker</span></div>
+        <figure class="slope" aria-label="Priorities ranked after using a wheelchair, on the left, and a walker, on the right" data-slope>
           <div class="slope-body">
             <ol>{[...ranks].sort((a, b) => a.iris - b.iris).map((r) => <li class:list={{ top: r.iris < 4 }}>{r.name}</li>)}</ol>
             <svg viewBox="0 0 200 352" preserveAspectRatio="none" aria-hidden="true">
@@ -1077,21 +1076,10 @@ const colours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '
     gap: clamp(28px, 5vw, 80px);
   }
 
-  .slope-head,
   .slope-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 14px;
-  }
-
-  .slope-head {
-    grid-template-columns: 1fr 1fr;
-    margin-bottom: 14px;
-    color: var(--ink-3);
-  }
-
-  .slope-head span:last-child {
-    text-align: right;
   }
 
   .slope ol {
@@ -1805,7 +1793,6 @@ const colours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .slope-head,
     .slope-body {
       gap: 10px;
     }
