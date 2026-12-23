@@ -8,7 +8,7 @@ import { site } from '../data/site';
 const disciplines = [...new Set(projects.map((p) => p.category))];
 ---
 
-<Base page="work" title="Work" description="Industrial design and UI/UX projects by Khadija Sardar: Prisma, Tiffin, Pennie, SkilLender and GoSafe.">
+<Base page="work" title="Work" description="Industrial design and UI/UX projects by Khadija Sardar: Prisma, Playchair, Tiffin, Pennie, SkilLender and GoSafe.">
   <section class="intro container-wide" aria-labelledby="work-title">
     <p class="label kicker">{site.role}</p>
     <h1 id="work-title" class="display title" data-split="intro">
@@ -115,6 +115,7 @@ const disciplines = [...new Set(projects.map((p) => p.category))];
               <p class="desc">
                 {p.mark} {p.description}
               </p>
+              {p.award && <p class="label award">{p.award}</p>}
               {!p.href && <p class="label soon">Case study coming soon</p>}
             </div>
           </section>
@@ -374,6 +375,21 @@ const disciplines = [...new Set(projects.map((p) => p.category))];
     font-size: var(--fs-body);
     line-height: 1.6;
     opacity: 0.85;
+  }
+
+  .award {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .award::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c08f54;
+    box-shadow: 0 0 0 3px #fff;
   }
 
   .soon {

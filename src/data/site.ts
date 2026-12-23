@@ -30,7 +30,7 @@ export const site = {
       { role: 'UX & Brand Designer', place: 'Independent · 2024—now', detail: 'Creating identities, websites, and digital experiences for small-business clients.' },
       { role: 'Summer Assistant', place: 'ISU Extension & Outreach · 2026', detail: 'Supported 4-H youth and community programming.' },
     ],
-    recognition: ['Iowa State Dean’s List · 2025—now', 'NUST High Achiever List · 2024', 'Google UX Design Certificate', 'CITI Social & Behavioral Research Certificate'],
+    recognition: ['Gold Winner, IDA Design Awards 2026 · Playchair', 'Iowa State Dean’s List · 2025—now', 'NUST High Achiever List · 2024', 'Google UX Design Certificate', 'CITI Social & Behavioral Research Certificate'],
   },
 };
 

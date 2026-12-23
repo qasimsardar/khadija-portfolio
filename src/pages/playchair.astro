@@ -1,0 +1,1900 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import CaseHero from '../components/case/CaseHero.astro';
+import MetaStrip from '../components/case/MetaStrip.astro';
+import NextProject from '../components/case/NextProject.astro';
+import { projects } from '../data/projects';
+
+const project = projects.find((p) => p.slug === 'playchair')!;
+// Marigold from the base of the chair.
+const marker = '#e9a23b';
+const film = 'https://drive.google.com/file/d/1oQhyaDWY5WuxG-AAW8qKjruljv-ohPZG';
+
+// Each place is shown twice: the chair waiting, then a child in it.
+const scenes = [
+  { id: 'play', name: 'Playroom', empty: 'play-empty', kid: 'play-kids', alt: 'A child in the Playchair hands a red block to a friend sitting on the rug' },
+  { id: 'snow', name: 'Snow', empty: 'snow-empty', kid: 'snow-kid', alt: 'A laughing child sleds down a snowy slope in the Playchair seat' },
+  { id: 'water', name: 'Water', empty: 'water-empty', kid: 'water-kid', alt: 'A child sits in the Playchair seat in shallow water at the beach' },
+];
+const studio = [
+  { src: 'studio-1', alt: 'Student reaching down to turn a manual wheelchair in the design studio', note: 'Hard to turn' },
+  { src: 'studio-2', alt: 'Wheelchair seen from behind while being pushed by hand', note: 'Tight spaces' },
+  { src: 'studio-3', alt: 'Looking down at the empty wheelchair seat', note: 'A hard seat' },
+  { src: 'studio-4', alt: 'Student working at a studio desk from the wheelchair', note: 'Stares' },
+];
+// Component Analysis: average part prices at 10,000 pieces, before manufacturing.
+const groups = [
+  { name: 'Base', total: 8.95, color: '#8a5fb5', items: [{ src: 'frame', name: 'Frame', price: 4 }, { src: 'seat', name: 'Seat', price: 4.95 }] },
+  { name: 'Functional additions', total: 21.2, color: '#e9a23b', items: [{ src: 'legrests', name: 'Leg rests', price: 10 }, { src: 'armrests', name: 'Armrests', price: 6.2 }, { src: 'brakes', name: 'Brakes', price: 5 }] },
+  { name: 'Wheels', total: 24.3, color: '#00918c', items: [{ src: 'tires', name: 'Tires', price: 4.5 }, { src: 'wheel', name: 'Wheels', price: 14.5 }, { src: 'casters', name: 'Casters', price: 5.3 }] },
+  { name: 'Attachments', total: 3.8, color: '#d2553f', items: [{ src: 'axles', name: 'Axles', price: 3.7 }, { src: 'screws', name: 'Screws', price: 0.1 }] },
+];
+const totalCost = 58.25;
+const usd = (n: number) => `$${n.toFixed(2)}`;
+// Global market size in USD billions; only the three published figures are plotted.
+const market = [
+  { year: 2025, value: 5.97 },
+  { year: 2026, value: 6.25 },
+  { year: 2034, value: 9.56 },
+].map((d) => ({ ...d, x: 40 + ((d.year - 2025) / 9) * 460, y: 270 - (d.value / 10) * 220 }));
+const line = (a: number, b: number) => `M${market[a].x} ${market[a].y}L${market[b].x} ${market[b].y}`;
+const rings = [
+  { name: 'Micro', items: ['Doors', 'Stairs', 'Flooring', 'Street furniture'] },
+  { name: 'Meso', items: ['Entrances', 'Sidewalks', 'Parking', 'Corridors'] },
+  { name: 'Macro', items: ['Transport', 'Service areas', 'Picnic areas', 'Cinema halls'] },
+];
+// Reprioritization Exercise: rank given to each quality after living with the device.
+const ranks = [
+  { name: 'Comfort', iris: 1, serena: 2 },
+  { name: 'Stability', iris: 2, serena: 1 },
+  { name: 'Durability', iris: 3, serena: 3 },
+  { name: 'Visual identity', iris: 4, serena: 5 },
+  { name: 'Discretion', iris: 5, serena: 4 },
+  { name: 'Weight', iris: 6, serena: 6 },
+  { name: 'Emotional expression', iris: 7, serena: 7 },
+];
+const rankY = (n: number) => 20 + (n - 1) * 52;
+const stakeholders = [
+  { id: 'care', name: 'Caregivers', need: 'Ease and safety', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z' },
+  { id: 'peers', name: 'Bystanders', need: 'See the child first', icon: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.500 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M14 14.300c3.500-1 7.500 1 7.500 4.700' },
+  { id: 'make', name: 'Manufacturers', need: 'Safe and durable', icon: 'M3 20V10l6 4v-4l6 4V5h5v15ZM8 17h1M13 17h1' },
+  { id: 'policy', name: 'Retail and policy', need: 'Access and cost', icon: 'M4 10v10h16V10M3 10l2-6h14l2 6ZM10 20v-5h4v5' },
+];
+// `at` is each cutout's place on the board: left %, top %, width %, tilt in degrees.
+const inspiration = [
+  { src: 'gamer', at: [3, 6, 17, -4], alt: 'Red and black gaming chair' },
+  { src: 'chair-blue', at: [21, 6, 22, 5], alt: 'Blue inflatable armchair' },
+  { src: 'float', at: [45, 5, 19, 0], alt: 'Round blue pool float' },
+  { src: 'gym-scooters', at: [65, 8, 17, 3], alt: 'Stack of colorful gym scooters' },
+  { src: 'paddleboard', at: [83, 6, 14, -3], alt: 'Inflatable paddleboard set' },
+  { src: 'chair-pink', at: [5, 63, 22, -5], alt: 'Pink inflatable beanbag chair' },
+  { src: 'floor-scooter', at: [50, 51, 21, -4], alt: 'Sage green floor scooter for children' },
+  { src: 'sled', at: [29, 43, 20, 8], alt: 'Inflatable snow sleds' },
+  { src: 'sensory-table', at: [74, 50, 22, 2], alt: 'Child at a sensory play table with bins' },
+];
+const rationale = [
+  { src: 'concept-snow', name: 'Stigma Reduction', text: 'Looks like a toy, not a clinic.', alt: 'Blue inflatable concept with orange star padding on snow' },
+  { src: 'concept-water', name: 'Desirability', text: 'Floatie shapes, fun but muted colors.', alt: 'Blue inflatable concept floating on water' },
+  { src: 'concept-play', name: 'Mainstream Adoption', text: 'Made for disability, open to all.', alt: 'Blue inflatable concept in a playroom full of toys' },
+];
+const handles = [
+  { id: 'a', pro: 'Easy to grip and adjust', con: 'Needs a longer base', alt: 'Straight push handle with adjustable height' },
+  { id: 'b', pro: 'Easier to push', con: 'Height is fixed', alt: 'Foam handle attached higher on the back' },
+  { id: 'c', pro: 'Adjusts and collapses', con: 'Fixed high on the back', alt: 'Handle that pivots around a point', chosen: true },
+];
+const materials = [
+  { src: 'mat-vinyl', part: 'Seat', name: '18-gauge vinyl', fill: true },
+  { src: 'part-bucket', part: 'Bucket', name: 'TPU' },
+  { src: 'part-base', part: 'Base', name: 'PP or HDPE' },
+  { src: 'mat-aluminum', part: 'Push handle', name: 'Aluminum' },
+  { src: 'mat-rubber', part: 'Side handles', name: 'Rubber' },
+  { src: 'mat-grip', part: 'Grip pattern', name: 'PVC coating' },
+];
+const steps = [
+  { name: 'Cut vinyl', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.200 8 20 18M8.200 16 20 6' },
+  { name: 'Weld seams', icon: 'M3 8h18M3 16h18M6 12h1M11 12h2M17 12h1' },
+  { name: 'Mold base and bucket', icon: 'M4 4h16v6H4ZM4 14h16v6H4ZM12 10v4' },
+  { name: 'Extrude handle', icon: 'M3 9h7v6H3ZM10 12h11M18 9l3 3-3 3' },
+  { name: 'Check quality', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 12l3 3 5-6' },
+  { name: 'Deflate and fold', icon: 'M4 7h16v13H4ZM4 7l4-3h8l4 3M12 11v5M9.500 13.500 12 16l2.500-2.500' },
+];
+const clay = [
+  'Clay model from the front with its toy bucket beside it',
+  'Clay model from the side with the bucket removed',
+  'Clay model from the front with the bucket in place',
+  'Clay model from the side with the bucket in place',
+  'Clay seat nested in its wheeled base',
+  'Clay seat in its base with a tall push handle',
+  'Clay chair and handle from above',
+  'Clay base, seat and bucket laid out separately',
+];
+// Part positions in the exploded render, as percentages of its 1072 × 804 frame.
+const at = (x: number, y: number, w: number) => `left:${(x / 1072) * 100}%;top:${(y / 804) * 100}%;width:${(w / 1072) * 100}%`;
+const parts = [
+  { id: 'wheels', style: at(363, 608, 258) },
+  { id: 'base', style: at(241, 173, 507) },
+  { id: 'belt', style: at(297, 171, 165) },
+  { id: 'bucket', style: at(166, 153, 116) },
+  { id: 'seat', style: at(179, 122, 443) },
+  { id: 'base-front', style: at(241, 173, 507) },
+  { id: 'handle', style: at(786, 173, 135) },
+];
+const labels = [
+  { name: 'Toy bucket', detail: 'TPU', x: 224, y: 118 },
+  { name: 'Seatbelt', detail: 'Clasps in the center', x: 385, y: 118 },
+  { name: 'Push handle', detail: 'Aluminum + rubber', x: 853, y: 118 },
+  { name: 'Seat', detail: 'Inflatable vinyl', x: 150, y: 432 },
+  { name: 'Base', detail: 'PP or HDPE', x: 850, y: 520 },
+  { name: 'Wheels', detail: 'Low and stable', x: 495, y: 735 },
+];
+const turn = [
+  { src: 'render-front', name: 'Front' },
+  { src: 'render-back', name: 'Back' },
+  { src: 'render-top', name: 'Top' },
+];
+const details = [
+  { src: 'render-detail-belt', name: 'A belt that clasps in the center' },
+  { src: 'render-detail-handle', name: 'A handle that adjusts 360°' },
+  { src: 'render-detail-frame', name: 'A frame that shows its color' },
+];
+const colours = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+---
+
+<Base
+  page="playchair"
+  title="Playchair"
+  accent={project.accent}
+  progress
+  ogImage="playchair/hero.jpg"
+  description="Playchair is a playful, low-to-the-ground wheelchair for children aged 4–6. Gold Winner at the IDA Design Awards 2026."
+>
+  <CaseHero project={project} />
+  <MetaStrip project={project} />
+
+  <div class="case">
+    <section class="container award" aria-labelledby="award" data-award>
+      <div class="award-badge" data-award-badge data-tilt="8">
+        <Img src="playchair/ida-gold.png" alt="IDA Design Awards Gold Winner badge" sizes="(min-width: 800px) 420px, 70vw" />
+      </div>
+      <div class="award-text">
+        <p class="label">International Design Awards 2026</p>
+        <h2 id="award" class="award-title" data-split>Gold <span class="accent">Winner</span></h2>
+      </div>
+    </section>
+
+    <section class="container statement" aria-label="Design intent">
+      <p data-words>Play happens on the floor. Most wheelchairs sit above it.</p>
+    </section>
+
+    <section class="container-wide" aria-labelledby="places">
+      <SectionTitle marker={marker} id="places">Contextual and Lifestyle Visuals</SectionTitle>
+      <div class="scenes">
+        {
+          scenes.map((s) => (
+            <figure class:list={['scene', `scene-${s.id}`]} data-scene>
+              <div class="scene-media">
+                <Img src={`playchair/${s.empty}.jpg`} alt="" sizes="(min-width: 800px) 46vw, 92vw" />
+                <div class="scene-kid" data-scene-kid>
+                  <Img src={`playchair/${s.kid}.jpg`} alt={s.alt} sizes="(min-width: 800px) 46vw, 92vw" />
+                </div>
+              </div>
+              <figcaption class="label">{s.name}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="need-band" aria-labelledby="need">
+      <div class="container">
+        <SectionTitle marker="#0f2324" id="need">Global Need and Market Growth of Wheelchair</SectionTitle>
+        <div class="people">
+          <p class="mega"><span data-count="131.8" data-decimals="1">131.8</span>M</p>
+          <p class="people-note">people need a wheelchair. That is about <strong>1 in 54</strong>.</p>
+        </div>
+        <div class="crowd" aria-hidden="true" data-crowd>
+          {Array.from({ length: 54 }, (_, i) => <svg viewBox="0 0 16 24" class:list={{ on: i === 40 }}><circle cx="8" cy="5" r="4" /><path d="M1 24v-6a7 7 0 0 1 14 0v6Z" /></svg>)}
+        </div>
+        <div class="need">
+          <figure class="panel split-need">
+            <figcaption>Where they live</figcaption>
+            <div class="share" data-grow aria-hidden="true"><i style="flex: 121.8; background: #00918c"></i><i style="flex: 10; background: #e9a23b"></i></div>
+            <dl>
+              <div><dt><i style="background: #00918c"></i>156 developing countries</dt><dd>121.8M</dd></div>
+              <div><dt><i style="background: #e9a23b"></i>34 developed countries</dt><dd>10M</dd></div>
+            </dl>
+          </figure>
+          <figure class="panel market" data-market>
+            <figcaption>Global wheelchair market, USD billions</figcaption>
+            <svg viewBox="0 0 560 310" role="img" aria-label="Global wheelchair market: 5.97 billion dollars in 2025, 6.25 billion in 2026 and a projected 9.56 billion in 2034">
+              <path class="axis" d="M20 270H540" />
+              <path class="wash" d={`M${market[0].x} ${market[0].y}L${market[1].x} ${market[1].y}L${market[2].x} ${market[2].y}V270H${market[0].x}Z`} />
+              <path class="trend" d={line(0, 1)} />
+              <path class="trend projected" d={line(1, 2)} />
+              {market.map((d, i) => (
+                <g>
+                  <title>{`${d.year}: $${d.value}B${d.year > 2026 ? ' (projected)' : ''}`}</title>
+                  <circle class="hit" cx={d.x} cy={d.y} r="16" />
+                  <circle cx={d.x} cy={d.y} r="6" />
+                  {i !== 1 && <text class="value" x={d.x} y={d.y - 28} text-anchor={i ? 'end' : 'start'} dx={i ? 12 : -10}>${d.value}B</text>}
+                  {i !== 1 && <text x={d.x} y="298" text-anchor="middle">{d.year}</text>}
+                </g>
+              ))}
+            </svg>
+            <p class="note">$6.25B in 2026, then a projected 5.4% a year.</p>
+          </figure>
+        </div>
+        <p class="source">Market data: Fortune Business Insights.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="environment">
+      <SectionTitle marker={marker} id="environment">Environmental Factors</SectionTitle>
+      <div class="environment">
+        <div class="rings" aria-hidden="true" data-rings>
+          <span class="ring macro"><b>Macro</b></span><span class="ring meso"><b>Meso</b></span><span class="ring micro"><b>Micro</b></span>
+        </div>
+        <div class="ring-key">
+          {rings.map((g) => (
+            <div>
+              <h3 class:list={[g.name.toLowerCase()]}>{g.name}</h3>
+              <ul>{g.items.map((i) => <li class="pill">{i}</li>)}</ul>
+            </div>
+          ))}
+          <p class="source">Barriers at every scale, from a doorway to a bus. Based on Kapsalis et al., 2022.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="components">
+      <SectionTitle marker={marker} id="components">Component Analysis</SectionTitle>
+      <div class="groups">
+        {groups.map((g) => (
+          <div class="group" style={`--g: ${g.color}; --n: ${g.items.length}`}>
+            <h3><i></i>{g.name}</h3>
+            <ul>
+              {g.items.map((c) => (
+                <li>
+                  <div class="part-photo"><Img src={`playchair/comp-${c.src}.png`} alt="" sizes="150px" /></div>
+                  <p>{c.name}<strong>{usd(c.price)}</strong></p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="cost">
+        <div>
+          <h3 class="sub">Cost Breakdown</h3>
+          <p class="big">{usd(totalCost)}</p>
+          <p class="cost-note">for every part of one wheelchair.</p>
+        </div>
+        <div>
+        <div class="share" data-grow aria-hidden="true">
+          {groups.map((g) => <i style={`flex: ${g.total}; background: ${g.color}`} title={`${g.name}: ${usd(g.total)}`}></i>)}
+        </div>
+        <dl>
+          {groups.map((g) => <div><dt><i style={`background: ${g.color}`}></i>{g.name}</dt><dd>{usd(g.total)}</dd></div>)}
+        </dl>
+        <p class="source">Estimated average prices at 10,000 pieces, excluding manufacturing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="immersion">
+      <SectionTitle marker={marker} id="immersion">Wheelchair Immersion</SectionTitle>
+      <ul class="studio" data-stagger="0.1">
+        {
+          studio.map((s) => (
+            <li>
+              <Img src={`playchair/${s.src}.jpg`} alt={s.alt} sizes="(min-width: 800px) 280px, 46vw" />
+              <p class="label">{s.note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="ranking">
+      <SectionTitle marker={marker} id="ranking">Reprioritization Exercise</SectionTitle>
+      <div class="ranking">
+        <p class="lead">After living with a wheelchair and a walker, we ranked what matters. <strong>The same three came out on top.</strong></p>
+        <figure class="slope" data-slope>
+          <div class="slope-head"><span class="label">Iris, wheelchair</span><span class="label">Serena, walker</span></div>
+          <div class="slope-body">
+            <ol>{[...ranks].sort((a, b) => a.iris - b.iris).map((r) => <li class:list={{ top: r.iris < 4 }}>{r.name}</li>)}</ol>
+            <svg viewBox="0 0 200 352" preserveAspectRatio="none" aria-hidden="true">
+              {ranks.map((r) => <path class:list={{ top: r.iris < 4 }} d={`M0 ${rankY(r.iris)}C90 ${rankY(r.iris)} 110 ${rankY(r.serena)} 200 ${rankY(r.serena)}`} vector-effect="non-scaling-stroke" />)}
+            </svg>
+            <ol>{[...ranks].sort((a, b) => a.serena - b.serena).map((r) => <li class:list={{ top: r.serena < 4 }}>{r.name}</li>)}</ol>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="stakeholders">
+      <SectionTitle marker={marker} id="stakeholders">Stakeholder Map</SectionTitle>
+      <div class="map" data-map>
+        <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 50 16 22M50 50 84 22M50 50 16 78M50 50 84 78" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="node child" data-node>
+          <div class="child-photo"><Img src="playchair/snow-kid.jpg" alt="" sizes="260px" /></div>
+          <p><strong>Children 4–6</strong><span>Comfort, independence, fun</span></p>
+        </div>
+        {stakeholders.map((s) => (
+          <div class:list={['node', s.id]} data-node>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>
+            <p><strong>{s.name}</strong><span>{s.need}</span></p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="container-wide" aria-labelledby="moodboard">
+      <SectionTitle marker={marker} id="moodboard">Moodboard and Visual Direction</SectionTitle>
+      <div class="rounded" data-reveal="clip">
+        <Img src="playchair/moodboard.jpg" alt="Moodboard of wooden toys, colored blocks, foam mats, plush textures, pop-its and crayon scribbles" sizes="(min-width: 1440px) 1440px, 92vw" />
+      </div>
+    </section>
+
+    <section class="container-wide" aria-labelledby="inspiration">
+      <SectionTitle marker={marker} id="inspiration">Inspiration Moodboard</SectionTitle>
+      <ul class="inspiration" data-stagger="0.06">
+        {inspiration.map((i) => <li style={`--x: ${i.at[0]}%; --y: ${i.at[1]}%; --w: ${i.at[2]}%; --r: ${i.at[3]}deg`}><Img src={`playchair/insp-${i.src}.png`} alt={i.alt} sizes="(min-width: 800px) 320px, 30vw" /></li>)}
+      </ul>
+    </section>
+
+    <section class="container-wide" aria-labelledby="ideation">
+      <SectionTitle marker={marker} id="ideation">Annotated Sketch Exploration</SectionTitle>
+      <div class="sketch-page" data-reveal tabindex="0" role="region" aria-label="Sketch page">
+        <Img
+          src="playchair/sketch-page.png"
+          alt="The team’s full sketch page: dozens of wheelchair ideas, from padded wheels and shade covers to dinosaur, ship and go-kart chairs, inflatable seats and toy buckets"
+          sizes="(min-width: 1440px) 1440px, (min-width: 800px) 92vw, 860px"
+        />
+      </div>
+      <div class="concept" data-reveal>
+        <Img
+          src="playchair/concept-sketch.jpg"
+          alt="Annotated Playchair concept sketch by Iris Murphy: structured back like a gamer’s chair, built-in harness, webbing handles, foot rests, durable base, and toy buckets that pop into the center"
+        />
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="clay">
+      <SectionTitle marker={marker} id="clay">Low Fidelity Physical Modeling</SectionTitle>
+      <ul class="clay" data-stagger="0.06">
+        {
+          clay.map((alt, i) => (
+            <li>
+              <Img src={`playchair/clay-${i + 1}.jpg`} alt={alt} sizes="(min-width: 800px) 280px, 46vw" />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="rationale">
+      <div class="container">
+        <SectionTitle marker={marker} id="rationale">Concept Rationale</SectionTitle>
+      </div>
+      <ul class="rationale" data-stagger="0.1">
+        {rationale.map((c) => (
+          <li>
+            <Img src={`playchair/${c.src}.jpg`} alt={c.alt} sizes="(min-width: 800px) 45vw, 100vw" />
+            <div class="caption">
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="interaction">
+      <SectionTitle marker={marker} id="interaction">Interaction Development</SectionTitle>
+      <h3 class="sub">Base Collapsibility Iterations</h3>
+      <div class="collapse" data-reveal>
+        <Img src="playchair/collapse.png" alt="Sketches of ways to collapse the base: folding in half, a click mechanism with two halves, a stackable seat, and a handle that collapses short" sizes="(min-width: 1000px) 860px, 86vw" />
+      </div>
+      <h3 class="sub">Handlebar Iterations</h3>
+      <ul class="handles" data-stagger="0.1">
+        {handles.map((h) => (
+          <li class:list={{ chosen: h.chosen }}>
+            {h.chosen && <span class="pill">Chosen</span>}
+            <div class="handle-photo"><Img src={`playchair/handle-${h.id}.png`} alt="" sizes="200px" /></div>
+            <div class="handle-sketch"><Img src={`playchair/handle-${h.id}-sketch.png`} alt={h.alt} sizes="260px" /></div>
+            <p><b aria-label="Pro">+</b>{h.pro}</p>
+            <p><b aria-label="Con">−</b>{h.con}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Scroll-driven assembly: the parts of the exploded render slide together. Without motion they stay exploded. -->
+    <section class="assembly" aria-labelledby="assembly" data-assembly>
+      <div class="assembly-pin">
+        <div class="container-wide assembly-head">
+          <h2 id="assembly" class="assembly-title">Component Architecture and System Breakdowns</h2>
+        </div>
+        <div class="stage" data-stage>
+          {
+            parts.map((p) => (
+              <div class="part" style={p.style} data-part={p.id}>
+                <Img src={`playchair/part-${p.id}.png`} alt="" sizes="(min-width: 900px) 520px, 50vw" eager />
+              </div>
+            ))
+          }
+          <ul class="labels">
+            {
+              labels.map((l) => (
+                <li style={`left:${(l.x / 1072) * 100}%;top:${(l.y / 804) * 100}%`} data-part-label>
+                  <strong>{l.name}</strong>
+                  <span>{l.detail}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="flush" aria-label="Final renders">
+      <ul class="turn" data-stagger="0.1">
+        {
+          turn.map((t) => (
+            <li>
+              <Img src={`playchair/${t.src}.jpg`} alt={`${t.name} view of the Playchair on a teal background`} sizes="(min-width: 800px) 34vw, 100vw" />
+              <span class="label">{t.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="details">
+      <SectionTitle marker={marker} id="details">Functional and Interaction Diagrams</SectionTitle>
+      <ul class="details" data-stagger="0.1">
+        {
+          details.map((d) => (
+            <li>
+              <div class="detail-media">
+                <Img src={`playchair/${d.src}.jpg`} alt="" sizes="(min-width: 800px) 380px, 92vw" />
+              </div>
+              <p>{d.name}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="size">
+      <SectionTitle marker={marker} id="size">Human Factors and Ergonomics</SectionTitle>
+      <div class="size" data-size>
+        <Img src="playchair/render-side.jpg" alt="Side view of the Playchair, about 30 inches long and 25 inches high" sizes="(min-width: 1280px) 900px, 92vw" />
+        <svg viewBox="0 0 768 576" aria-hidden="true">
+          <g class="dim">
+            <path data-dim d="M128 538H632" />
+            <path data-dim d="M128 528V548M632 528V548" />
+            <path data-dim d="M676 70V510" />
+            <path data-dim d="M666 70H686M666 510H686" />
+          </g>
+        </svg>
+        <p class="dim-l">~30″</p>
+        <p class="dim-h">~25″</p>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="feasibility">
+      <SectionTitle marker={marker} id="feasibility">Feasibility and Manufacturing Awareness</SectionTitle>
+      <ul class="materials" data-stagger="0.06">
+        {materials.map((m) => (
+          <li>
+            <div class:list={['material-photo', { fill: m.fill }]}><Img src={`playchair/${m.src}.${m.fill ? 'jpg' : 'png'}`} alt="" sizes="(min-width: 800px) 280px, 44vw" /></div>
+            <p>{m.part}<strong>{m.name}</strong></p>
+          </li>
+        ))}
+      </ul>
+      <ol class="steps" data-stagger="0.08">
+        {steps.map((t) => (
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg>
+            <span>{t.name}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="container" aria-labelledby="colors">
+      <SectionTitle marker={marker} id="colors">Website</SectionTitle>
+      <div class="brand">
+        <div class="browser" data-site>
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="browser-view">
+            <div data-site-page>
+              <Img src="playchair/website.jpg" alt="Playchair website: playroom photograph, welcome message and a shop with twelve color collections" sizes="(min-width: 900px) 560px, 92vw" />
+            </div>
+          </div>
+        </div>
+        <ul class="colors" aria-label="Twelve color options" data-stagger="0.04">
+          {
+            colours.map((n) => (
+              <li>
+                <Img src={`playchair/colour-${n}.jpg`} alt="" sizes="160px" />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="film">
+      <SectionTitle marker={marker} id="film">Promotional Video</SectionTitle>
+      <!-- The player loads from Google Drive only after a click; without JS the link opens the film there. -->
+      <div class="film" data-film={`${film}/preview`}>
+        <a class="film-poster" href={`${film}/view`} target="_blank" rel="noopener" data-cursor="Play" aria-label="Play the Playchair film">
+          <Img src="playchair/logo.png" alt="Playchair" sizes="(min-width: 800px) 420px, 60vw" />
+          <span class="film-line">Empowering children to play, belong, and thrive.</span>
+          <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <NextProject current="playchair" />
+</Base>
+
+<style>
+  .case {
+    margin-top: var(--section-gap);
+    --teal: #78b4b4;
+    --gold: #c08f54;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  /* The nine-letter name needs the full row, so the description sits below it. */
+  :global([data-page='playchair'] .case-hero .intro) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global([data-page='playchair'] .case-hero .desc) {
+    max-width: 46rem;
+    margin-top: clamp(12px, 2.4vw, 40px);
+  }
+
+  /* Award */
+  .award {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 104px);
+  }
+
+  .award-badge {
+    box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--gold) 80%, #000);
+  }
+
+  .award-badge :global(img) {
+    width: 100%;
+  }
+
+  .award-text {
+    display: grid;
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+
+  .award-text .label {
+    color: #85602f;
+  }
+
+  .award-title {
+    font-weight: 300;
+    font-size: var(--fs-display);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .award-title .accent {
+    color: #a87536;
+  }
+
+  .statement p {
+    max-width: 16ch;
+    font-weight: 300;
+    font-size: var(--fs-display);
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* Places: a wide playroom beside the two square outdoor scenes. */
+  .scenes {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 26px);
+  }
+
+  .scene-play {
+    grid-column: 1 / 8;
+    grid-row: 1 / 3;
+  }
+
+  .scene-snow,
+  .scene-water {
+    grid-column: 8 / -1;
+  }
+
+  .scene {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  .scene-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3;
+  }
+
+  .scene-play .scene-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .scene-media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .scene-kid {
+    position: absolute;
+    inset: 0;
+  }
+
+  .studio,
+  .clay {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .studio li {
+    display: grid;
+    gap: 12px;
+  }
+
+  .studio :global(img),
+  .clay :global(img) {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  .studio :global(img) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .clay :global(img) {
+    aspect-ratio: 1;
+  }
+
+  .concept {
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+
+  .concept :global(img) {
+    width: 100%;
+  }
+
+  .sub {
+    margin-bottom: clamp(18px, 2vw, 28px);
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .source {
+    margin-top: 18px;
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+  }
+
+  .big {
+    font-weight: 300;
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* Research data */
+  .need {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .panel {
+    padding: clamp(22px, 2.8vw, 40px);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .need-band {
+    padding-block: clamp(64px, 9vw, 136px);
+    background: var(--teal);
+    color: #0f2324;
+    --page-fg: #0f2324;
+  }
+
+  .need-band .source {
+    color: #0f2324;
+  }
+
+  .people {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+  }
+
+  .mega {
+    font-weight: 300;
+    font-size: clamp(6.5rem, 19vw, 15.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    margin-left: -0.05em;
+  }
+
+  .people-note {
+    max-width: 15ch;
+    font-weight: 300;
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .people strong,
+  .ranking strong {
+    font-weight: 600;
+  }
+
+  .panel figcaption {
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .crowd {
+    display: grid;
+    grid-template-columns: repeat(27, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 26px) clamp(5px, 0.7vw, 10px);
+    margin-block: clamp(40px, 5vw, 72px);
+  }
+
+  .crowd svg {
+    width: 100%;
+    fill: #0f2324;
+    opacity: 0.22;
+  }
+
+  .crowd .on {
+    fill: #ffc25c;
+    opacity: 1;
+    scale: 1.25;
+    transform-origin: 50% 100%;
+  }
+
+  .split-need {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .split-need .share {
+    flex: 1;
+    min-height: 72px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .split-need dl div {
+    font-size: var(--fs-body);
+  }
+
+  .share {
+    display: flex;
+    gap: 2px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 0 4px 4px 0;
+  }
+
+  dl {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: var(--fs-small);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  dt i,
+  .group h3 i {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .market svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .market .axis {
+    stroke: var(--line);
+  }
+
+  .market .wash {
+    fill: #00918c;
+    opacity: 0.1;
+  }
+
+  .market .trend {
+    fill: none;
+    stroke: #00918c;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .market .projected {
+    stroke-dasharray: 2 8;
+  }
+
+  .market circle {
+    fill: #00918c;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+
+  .market .hit {
+    fill: transparent;
+    stroke: none;
+  }
+
+  .market text {
+    fill: var(--ink-2);
+    font-size: 17px;
+  }
+
+  .market .value {
+    fill: var(--ink);
+    font-weight: 600;
+    font-size: 26px;
+  }
+
+  .note {
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+  }
+
+  /* Environment rings */
+  .environment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .rings {
+    position: relative;
+    aspect-ratio: 1;
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+
+  .ring {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: #0f2324;
+    translate: -50% 0;
+  }
+
+  .ring b {
+    margin-top: 9%;
+    font-weight: 400;
+    font-size: var(--fs-lead);
+  }
+
+  .ring.macro {
+    width: 100%;
+    background: #d5e8e6;
+  }
+
+  .ring.meso {
+    width: 70%;
+    background: #a3cdca;
+  }
+
+  .ring.micro {
+    width: 40%;
+    background: #e9a23b;
+  }
+
+  .ring.micro b {
+    margin-top: 0;
+    align-self: center;
+  }
+
+  .ring-key {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+
+  .ring-key h3 {
+    margin-bottom: 12px;
+    font-weight: 400;
+    font-size: var(--fs-h3);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .ring-key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ring-key .pill {
+    border-color: var(--line);
+  }
+
+  .ring-key .source {
+    margin-top: 0;
+  }
+
+  /* Components and cost */
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .group {
+    grid-column: span var(--n);
+    padding: clamp(16px, 1.8vw, 26px);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .group h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: var(--fs-small);
+  }
+
+  .group h3 i {
+    background: var(--g);
+  }
+
+  .group ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .part-photo {
+    position: relative;
+    height: clamp(90px, 10vw, 140px);
+  }
+
+  .part-photo :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .group p,
+  .materials p {
+    display: grid;
+    margin-top: 12px;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+
+  .group p {
+    text-align: center;
+  }
+
+  .group strong,
+  .materials strong {
+    font-weight: 600;
+  }
+
+  .cost {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: end;
+    gap: clamp(28px, 5vw, 80px);
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+
+  .cost-note {
+    margin-top: 14px;
+    font-weight: 300;
+    font-size: var(--fs-lead);
+  }
+
+  .cost dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 48px;
+  }
+
+  .cost .share {
+    height: 72px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Ranking */
+  .ranking {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+  }
+
+  .slope-head,
+  .slope-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .slope-head {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 14px;
+    color: var(--ink-3);
+  }
+
+  .slope-head span:last-child {
+    text-align: right;
+  }
+
+  .slope ol {
+    display: grid;
+    grid-auto-rows: 1fr;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-3);
+    font-size: var(--fs-small);
+    line-height: 1.15;
+  }
+
+  .slope li {
+    display: flex;
+    align-items: center;
+  }
+
+  .slope ol:first-child li {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .slope li.top {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .slope svg {
+    width: 100%;
+    height: clamp(300px, 28vw, 380px);
+  }
+
+  .slope path {
+    fill: none;
+    stroke: #cfc8b9;
+    stroke-width: 2;
+  }
+
+  .slope path.top {
+    stroke: #00918c;
+    stroke-width: 3;
+  }
+
+  /* Stakeholders */
+  .map {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .map-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgba(20, 20, 20, 0.3);
+    stroke-width: 1.5;
+  }
+
+  .node {
+    position: absolute;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    width: 23%;
+    aspect-ratio: 1;
+    padding: 10px;
+    border-radius: 50%;
+    background: #f8dfb4;
+    color: #0f2324;
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    text-align: center;
+    translate: -50% -50%;
+  }
+
+  .node > svg {
+    width: 26%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .node strong,
+  .node span {
+    display: block;
+  }
+
+  .node strong {
+    font-weight: 600;
+  }
+
+  .care { left: 16%; top: 22%; background: #a3cdca; }
+  .peers { left: 84%; top: 22%; background: #f3c9d3; }
+  .make { left: 16%; top: 78%; }
+  .policy { left: 84%; top: 78%; background: #dccdec; }
+
+  .node.child {
+    left: 50%;
+    top: 50%;
+    width: 34%;
+    padding: 0;
+    background: none;
+    aspect-ratio: auto;
+    border-radius: var(--radius);
+    font-size: var(--fs-body);
+  }
+
+  .child-photo {
+    width: min(78%, 300px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  .child-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 50%;
+  }
+
+  .rounded {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .rounded :global(img) {
+    width: 100%;
+  }
+
+  .inspiration {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    background: #dfe8cf;
+  }
+
+  .inspiration li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+  }
+
+  .inspiration :global(img) {
+    width: 100%;
+    rotate: var(--r);
+    transition: rotate var(--dur-2) var(--ease-out), scale var(--dur-2) var(--ease-out);
+  }
+
+  .inspiration li:hover :global(img) {
+    rotate: 0deg;
+    scale: 1.08;
+  }
+
+  .sketch-page {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .sketch-page :global(img) {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Rationale and interaction */
+  .rationale,
+  .handles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .handles {
+    gap: 18px;
+  }
+
+  .rationale li {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    max-height: 90vh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .rationale :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 900ms var(--ease-out);
+  }
+
+  .rationale li:hover :global(img) {
+    scale: 1.05;
+  }
+
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 120px clamp(20px, 2.4vw, 40px) clamp(22px, 2.6vw, 40px);
+    background: linear-gradient(transparent, rgba(8, 24, 28, 0.78));
+    color: #fff;
+  }
+
+  .caption h3 {
+    margin-bottom: 6px;
+    font-weight: 300;
+    font-size: var(--fs-h3);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .collapse {
+    display: grid;
+    place-items: center;
+    margin-bottom: clamp(40px, 5vw, 72px);
+    padding: clamp(18px, 4vw, 56px);
+    border-radius: var(--radius);
+    background: #f3d9d3;
+  }
+
+  .collapse :global(img) {
+    width: min(100%, 860px);
+  }
+
+  .handles li {
+    position: relative;
+    padding: clamp(18px, 2.4vw, 32px);
+    border-radius: 20px;
+    background: #fff;
+  }
+
+  .handles .chosen {
+    background: #d5e8e6;
+  }
+
+  .handles .pill {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    border-color: transparent;
+    background: #0f6f6d;
+    color: #fff;
+  }
+
+  .handle-photo {
+    height: 130px;
+  }
+
+  .handle-sketch {
+    height: 230px;
+    margin-block: 18px;
+  }
+
+  .handle-photo :global(img),
+  .handle-sketch :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .handles p {
+    display: flex;
+    gap: 10px;
+    font-size: var(--fs-small);
+  }
+
+  .handles b {
+    font-weight: 600;
+  }
+
+  /* Feasibility */
+  .materials {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .material-photo {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fff;
+  }
+
+  .material-photo :global(img) {
+    position: absolute;
+    inset: 14%;
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+  }
+
+  .material-photo.fill :global(img) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: clamp(36px, 5vw, 64px);
+    list-style: none;
+  }
+
+  .steps li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 14px;
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(50% + 44px);
+    top: 34px;
+    width: calc(100% - 70px);
+    height: 1px;
+    background: rgba(20, 20, 20, 0.3);
+  }
+
+  .steps svg {
+    width: 68px;
+    height: 68px;
+    padding: 19px;
+    border-radius: 50%;
+    background: #f8dfb4;
+    fill: none;
+    stroke: #0f2324;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Assembly */
+  .assembly {
+    background: var(--teal);
+    color: #0f2324;
+  }
+
+  .assembly-pin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+    padding-block: clamp(84px, 11vh, 120px) clamp(20px, 4vh, 48px);
+  }
+
+  :global(.js:not(.reduced-motion)) .assembly {
+    height: 300vh;
+  }
+
+  :global(.js:not(.reduced-motion)) .assembly-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .assembly-title {
+    font-weight: 300;
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-align: center;
+  }
+
+  .stage {
+    position: relative;
+    align-self: center;
+    width: min(118vw, 1240px, calc((100svh - 190px) * 1.5));
+    aspect-ratio: 1072 / 804;
+  }
+
+  .part {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .part :global(img) {
+    width: 100%;
+  }
+
+  .labels li {
+    position: absolute;
+    display: grid;
+    justify-items: center;
+    width: max-content;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    text-align: center;
+    translate: -50% -50%;
+  }
+
+  .labels strong {
+    font-weight: 600;
+  }
+
+  .case > .flush {
+    margin-top: 0;
+  }
+
+  .turn {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--teal);
+    color: #0f2324;
+  }
+
+  .turn li {
+    position: relative;
+  }
+
+  .turn :global(img) {
+    width: 100%;
+  }
+
+  .turn .label {
+    position: absolute;
+    left: clamp(16px, 2vw, 28px);
+    top: clamp(16px, 2vw, 28px);
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .details li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .detail-media {
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .detail-media :global(img) {
+    width: 100%;
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+
+  .detail-media:hover :global(img) {
+    transform: scale(1.05);
+  }
+
+  /* Size */
+  .size {
+    position: relative;
+    max-width: 900px;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--radius);
+    color: #0f2324;
+  }
+
+  .size :global(img) {
+    width: 100%;
+  }
+
+  .size svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dim {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .size p {
+    position: absolute;
+    padding: 0 0.35em;
+    background: var(--teal);
+    font-weight: 300;
+    font-size: var(--fs-h3);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    translate: -50% -50%;
+  }
+
+  .size .dim-l {
+    left: 49.5%;
+    top: 93.4%;
+    background: #8dc3c0;
+  }
+
+  .size .dim-h {
+    left: 88%;
+    top: 50.3%;
+    padding-block: 0.25em;
+  }
+
+  /* Website and colors */
+  .brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+  }
+
+  .browser {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .browser-bar {
+    display: flex;
+    gap: 7px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .browser-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .browser-bar i:nth-child(2) {
+    background: #e9a23b;
+  }
+
+  .browser-bar i:nth-child(3) {
+    background: #e0567f;
+  }
+
+  .browser-view {
+    aspect-ratio: 1 / 1.05;
+    overflow: hidden;
+  }
+
+  .browser-view :global(img) {
+    width: 100%;
+  }
+
+  .colors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+
+  .colors li {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .colors :global(img) {
+    width: 100%;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .colors li:hover :global(img) {
+    transform: scale(1.08);
+  }
+
+  /* Film */
+  .film {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #f8dfb4;
+    aspect-ratio: 16 / 9;
+  }
+
+  .film-poster {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    height: 100%;
+    padding: 20px;
+    color: #0f2324;
+    text-align: center;
+  }
+
+  .film-poster :global(img) {
+    width: min(420px, 56vw);
+  }
+
+  .film-line {
+    max-width: 24ch;
+    font-weight: 300;
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+  }
+
+  .film-play {
+    display: grid;
+    place-items: center;
+    width: clamp(54px, 6vw, 84px);
+    height: clamp(54px, 6vw, 84px);
+    border-radius: 50%;
+    background: #1f7f80;
+    color: #fff;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+
+  .film-play svg {
+    width: 42%;
+    fill: currentColor;
+  }
+
+  .film-poster:hover .film-play {
+    transform: scale(1.1);
+  }
+
+  .film :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 800px) {
+    .award,
+    .brand {
+      grid-template-columns: 1fr;
+    }
+
+    .award-badge {
+      max-width: 320px;
+    }
+
+    .scene-play,
+    .scene-snow,
+    .scene-water {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .scene-play .scene-media {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+
+    .studio,
+    .clay {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .studio :global(img),
+    .clay :global(img) {
+      border-radius: 14px;
+    }
+
+    .turn,
+    .details,
+    .rationale,
+    .handles,
+    .need,
+    .environment,
+    .ranking {
+      grid-template-columns: 1fr;
+    }
+
+    .film {
+      aspect-ratio: 1;
+    }
+
+    .crowd {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .group {
+      grid-column: auto;
+    }
+
+    .market text {
+      font-size: 24px;
+    }
+
+    .market .value {
+      font-size: 32px;
+    }
+
+    .cost,
+    .cost dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slope-head,
+    .slope-body {
+      gap: 10px;
+    }
+
+    .map {
+      aspect-ratio: 1 / 1.35;
+    }
+
+    .node {
+      gap: 4px;
+      width: 37%;
+      font-size: 0.75rem;
+    }
+
+    .node.child {
+      width: 52%;
+      background: var(--paper);
+      gap: 8px;
+      font-size: var(--fs-small);
+    }
+
+    .care,
+    .make {
+      left: 19%;
+    }
+
+    .peers,
+    .policy {
+      left: 81%;
+    }
+
+    .care,
+    .peers {
+      top: 14%;
+    }
+
+    .make,
+    .policy {
+      top: 86%;
+    }
+
+    .inspiration {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 24px 16px;
+      padding: 24px 18px;
+      aspect-ratio: auto;
+    }
+
+    .inspiration li {
+      position: static;
+      width: auto;
+    }
+
+    .inspiration :global(img) {
+      max-height: 150px;
+      object-fit: contain;
+    }
+
+    /* The sketch page stays readable on phones: swipe sideways to explore it. */
+    .sketch-page :global(img) {
+      width: 860px;
+    }
+
+    .rationale li {
+      aspect-ratio: 1;
+    }
+
+    .materials,
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 10px;
+    }
+
+    .steps li::after {
+      display: none;
+    }
+
+    .labels li {
+      font-size: 0.75rem;
+    }
+
+    .labels span {
+      display: none;
+    }
+
+    .colors {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

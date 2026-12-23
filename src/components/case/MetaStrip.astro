@@ -9,7 +9,9 @@ const { meta } = Astro.props.project;
 // Role, year and tools aren't in the Figma file; each appears once it's filled in src/data/projects.ts.
 const items = [
   { label: 'Type', value: meta.type },
+  { label: 'Award', value: meta.award },
   { label: 'Role', value: meta.role },
+  { label: 'Team', value: meta.team },
   { label: 'Year', value: meta.year },
   { label: 'Tools', value: meta.tools?.join(', ') },
 ].filter((i) => i.value);

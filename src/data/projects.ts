@@ -1,4 +1,4 @@
-// The five projects. Copy is hers (from the Figma file); colours come from each project's own palette.
+// The six projects. Copy is hers (from the Figma file); colours come from each project's own palette.
 export interface Project {
   slug: string;
   name: string;
@@ -17,10 +17,12 @@ export interface Project {
   cover: { src: string; alt: string };
   hero?: { src: string; alt: string };
   band: { src: string; alt: string; bg: string; marker: string; dark: boolean };
+  /** Award line shown with the project on the home and work pages. */
+  award?: string;
   /** Full process book, linked at the end of the case study. */
   processBook?: { href: string; host: string };
   /** Case study meta strip. Empty fields are hidden. */
-  meta: { role?: string; year?: string; type: string; tools?: string[]; scope: string[] };
+  meta: { role?: string; year?: string; team?: string; award?: string; type: string; tools?: string[]; scope: string[] };
 }
 
 export const projects: Project[] = [
@@ -42,6 +44,28 @@ export const projects: Project[] = [
     meta: {
       type: 'Industrial Design + UI/UX',
       scope: ['User Research', 'Ideation', 'Branding', 'CAD', 'Prototyping', 'Packaging', 'UX Flows', 'App UI Design'],
+    },
+  },
+  {
+    slug: 'playchair',
+    name: 'Playchair',
+    mark: 'PLAYCHAIR',
+    category: 'Industrial Design',
+    description:
+      'is a lightweight, playful wheelchair for children aged 4\u2060–\u20606. It sits low to the ground, where play happens, and feels like a favorite toy instead of a medical device.',
+    href: '/playchair',
+    accent: '#1f7f80',
+    glow: '#78b4b4, #e9a23b, #e0567f, #8a5fb5, #1f9e8a, #78b4b4',
+    tone: { bg: '#78b4b4', ink: '#0f2324', muted: '#12292a' },
+    cover: { src: 'playchair/hero.jpg', alt: 'Teal and marigold Playchair on a round rug in a sunlit playroom, surrounded by wooden blocks and a red toy truck' },
+    hero: { src: 'playchair/hero.jpg', alt: 'Teal and marigold Playchair on a round rug in a sunlit playroom, surrounded by wooden blocks and a red toy truck' },
+    band: { src: 'playchair/render-side.jpg', alt: 'Side view of the Playchair: a teal seat nested in a marigold base on small wheels', bg: '#78b4b4', marker: '#e9a23b', dark: false },
+    award: 'Gold Winner · IDA Design Awards 2026',
+    meta: {
+      type: 'Industrial Design',
+      award: 'Gold, IDA Design Awards 2026',
+      team: 'Iris Murphy, Serena Carlson, Khadija Sardar',
+      scope: ['Immersion Research', 'Ideation', 'Clay Modeling', 'Ergonomics', 'Rendering', 'Branding', 'Website', 'Promotional Video'],
     },
   },
   {

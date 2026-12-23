@@ -53,6 +53,11 @@ const disciplines = ['Industrial Design', 'UI/UX', 'Research', 'Prototyping', 'C
                     <Img src={p.cover.src} alt={p.cover.alt} sizes="(min-width: 1440px) 1340px, 92vw" data-parallax-img="" />
                   </div>
                 </a>
+                {p.award && (
+                  <div class="award-badge" data-stamp>
+                    <Img src="playchair/ida-gold.png" alt={p.award} sizes="200px" />
+                  </div>
+                )}
               </div>
               <div class="card-foot">
                 <p class="desc">
@@ -284,6 +289,20 @@ const disciplines = ['Industrial Design', 'UI/UX', 'Research', 'Prototyping', 'C
   }
 
   :global(.reduced-motion) .glow { animation: none; }
+
+  .award-badge {
+    position: absolute;
+    top: clamp(12px, 2.4vw, 36px);
+    right: clamp(12px, 2.4vw, 36px);
+    width: clamp(96px, 14vw, 200px);
+    pointer-events: none;
+    rotate: 6deg;
+    box-shadow: 0 18px 40px -18px rgba(15, 35, 36, 0.6);
+  }
+
+  .award-badge :global(img) {
+    width: 100%;
+  }
 
   .card-foot {
     display: grid;

@@ -112,4 +112,19 @@ export default function home(ctx: MotionCtx) {
     // Start far into the repeats so reversed playback (scrolling up) never stalls at time 0.
     loop.totalTime(loop.duration() * 500);
   }
+
+  // Award badge lands on the render like a stamp.
+  if (!reduced) {
+    gsap.utils.toArray<HTMLElement>('[data-stamp]').forEach((stamp) => {
+      gsap.from(stamp, {
+        scale: 1.9,
+        autoAlpha: 0,
+        duration: DUR.s,
+        // Waits for the render's own reveal to finish.
+        delay: 1.2,
+        ease: 'back.out(1.4)',
+        scrollTrigger: { trigger: stamp.parentElement, start: 'top 80%', toggleActions: 'play none none none' },
+      });
+    });
+  }
 }

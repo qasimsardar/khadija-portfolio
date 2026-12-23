@@ -13,6 +13,7 @@ import { runPreloader } from './ui/preloader';
 import home from './pages/home';
 import work from './pages/work';
 import prisma from './pages/prisma';
+import playchair from './pages/playchair';
 import tiffin from './pages/tiffin';
 import pennie from './pages/pennie';
 import personal from './pages/personal';
@@ -35,7 +36,7 @@ export interface MotionCtx {
 }
 
 type PageModule = (ctx: MotionCtx) => void;
-const pages: Record<string, PageModule> = { home, work, prisma, tiffin, pennie, personal, gosafe, skillender };
+const pages: Record<string, PageModule> = { home, work, playchair, prisma, tiffin, pennie, personal, gosafe, skillender };
 
 declare global {
   interface Window {
