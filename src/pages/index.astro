@@ -54,8 +54,8 @@ const disciplines = ['Industrial Design', 'UI/UX', 'Research', 'Prototyping', 'C
                   </div>
                 </a>
                 {p.award && (
-                  <div class="award-badge" data-stamp>
-                    <Img src="playchair/ida-gold.png" alt={p.award} sizes="200px" />
+                  <div class="award-badge" data-award>
+                    <Img src="playchair/ida-gold.png" alt={p.award} sizes="150px" />
                   </div>
                 )}
               </div>
@@ -292,12 +292,11 @@ const disciplines = ['Industrial Design', 'UI/UX', 'Research', 'Prototyping', 'C
 
   .award-badge {
     position: absolute;
-    top: clamp(12px, 2.4vw, 36px);
-    right: clamp(12px, 2.4vw, 36px);
-    width: clamp(96px, 14vw, 200px);
+    top: clamp(12px, 2vw, 28px);
+    right: clamp(12px, 2vw, 28px);
+    width: clamp(76px, 10vw, 144px);
     pointer-events: none;
-    rotate: 6deg;
-    box-shadow: 0 18px 40px -18px rgba(15, 35, 36, 0.6);
+    box-shadow: 0 10px 30px -12px rgba(15, 35, 36, 0.45);
   }
 
   .award-badge :global(img) {

@@ -113,17 +113,15 @@ export default function home(ctx: MotionCtx) {
     loop.totalTime(loop.duration() * 500);
   }
 
-  // Award badge lands on the render like a stamp.
+  // Award badge fades in once the render's own reveal has finished.
   if (!reduced) {
-    gsap.utils.toArray<HTMLElement>('[data-stamp]').forEach((stamp) => {
-      gsap.from(stamp, {
-        scale: 1.9,
+    gsap.utils.toArray<HTMLElement>('[data-award]').forEach((badge) => {
+      gsap.from(badge, {
         autoAlpha: 0,
-        duration: DUR.s,
-        // Waits for the render's own reveal to finish.
+        duration: DUR.m,
         delay: 1.2,
-        ease: 'back.out(1.4)',
-        scrollTrigger: { trigger: stamp.parentElement, start: 'top 80%', toggleActions: 'play none none none' },
+        ease: EASE.out,
+        scrollTrigger: { trigger: badge.parentElement, start: 'top 80%', toggleActions: 'play none none none' },
       });
     });
   }
